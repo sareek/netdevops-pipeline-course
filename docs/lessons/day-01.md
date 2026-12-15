@@ -143,6 +143,23 @@ CASES = [
 
 To check a new address tomorrow, you add one line to `CASES`. No new code.
 
+The test also **waits** before it judges. A router that has just started can take a few seconds
+before it answers, so the test sends 1 ping up to 10 times, 2 seconds apart, and only then runs the
+real 3-ping check:
+
+```python
+for _ in range(WAIT_ATTEMPTS):          # up to 10 tries
+    if router(source).run("ping", "-c", "1", "-W", "1", target_ip).returncode == 0:
+        break                            # got an answer, stop waiting
+    time.sleep(WAIT_SECONDS)             # wait 2 seconds, try again
+```
+
+> **A real lesson from building this course:** the first version of this test had no wait. It
+> passed on my machine, then failed on GitHub's machine because the test started about 2 seconds
+> after the routers did, before they were ready. Ten seconds later the same ping worked. Tests that
+> fail for timing reasons are called **flaky**, and the fix is always the same: wait for "ready",
+> with a time limit. You can see the fix in the commit `fix(test): wait for the link before judging the ping`.
+
 The key line in the test is:
 
 ```python
@@ -177,8 +194,10 @@ The test is only useful if it catches mistakes. Let's make the 2 AM typo.
    ```text
    E       AssertionError: r1 cannot reach 10.0.12.2.
    E       AssertionError: r2 cannot reach 10.0.12.1.
-   ============================== 2 failed in 4.16s ===============================
+   ============================== 2 failed in 50.12s ==============================
    ```
+
+   It takes about a minute because the test patiently waits about 25 seconds per router before giving up.
 
    Both directions fail: r1 has no one at `.12.2` any more, and r2 doesn't think `10.0.12.1` is on
    its local network.
@@ -196,6 +215,7 @@ The test is only useful if it catches mistakes. Let's make the 2 AM typo.
 3. What does an exit code of `0` mean?
 4. You add `("r1", "1.1.1.1")` to `CASES`. How many tests run now?
 5. Why do we test on containers instead of on the real routers?
+6. Why does the test try a single ping several times before the real check?
 
 <details>
 <summary>Answers</summary>
@@ -205,6 +225,7 @@ The test is only useful if it catches mistakes. Let's make the 2 AM typo.
 3. The command succeeded. For `ping`, it means at least one reply came back.
 4. 3 tests: one per line in `CASES`.
 5. Mistakes on containers cost nothing: you delete them and start again in seconds. Mistakes on real routers cut people off.
+6. Routers need a few seconds after starting before they answer. Without the wait, the test could fail even though nothing is wrong (a "flaky" test).
 
 </details>
 
