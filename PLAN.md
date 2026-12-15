@@ -4,9 +4,9 @@ This file is the build log. Anyone (or any future session) continuing the course
 
 ## Progress
 
-| Day | Topic | Status | Tag |
+| Day | Topic | Status | Snapshot |
 |-----|-------|--------|-----|
-| 1 | Two FRR routers, one link, ping test | Done 2026-12-15 | `day-01` |
+| 1 | Two FRR routers, one link, ping test | Done 2026-12-15 (PR #1) | branch `day-01` |
 | 2 | Plan file (`network.yml`) + Jinja2 templates render `frr.conf` | Next | |
 | 3 | GitHub Actions: deploy lab + run tests on every pull request | | |
 | 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | | |
@@ -19,7 +19,11 @@ This file is the build log. Anyone (or any future session) continuing the course
 
 - Branch `day-NN` from `main`, small commits in `type(area): message` style.
 - Pull request `day-NN` -> `main` titled "Day N: ...", description with what/why/how to test.
-- Merge with a merge commit (keeps the day's commits visible), then annotated tag `day-NN`.
+- Merge with a merge commit (keeps the day's commits visible). Keep branch `day-NN` as the day's snapshot.
+- Tags and branch deletes can't be pushed from Claude's build environment, so tagging is the learner's homework (`day-NN-done`).
+- Real-lab check: Containerlab can't run in Claude's sandbox (no kernel modules), so each day is checked
+  locally with plain Docker and then on a GitHub runner. From Day 3 the CI workflow does this on every PR.
+- Leftover branch `ci-check-day01` (temporary runner check, Day 1) can be deleted on GitHub.
 - Each day adds `docs/lessons/day-NN.md` with: goal, why, new words, files, steps with expected
   output, "if this fails", try it yourself, check questions with answers, how it was saved in Git, next day.
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
