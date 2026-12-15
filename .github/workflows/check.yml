@@ -1,4 +1,4 @@
-name: day-01 check (temporary)
+name: day check (temporary)
 on: push
 jobs:
   lab:
@@ -9,12 +9,14 @@ jobs:
         with: { python-version: "3.12" }
       - run: bash -c "$(curl -sL https://get.containerlab.dev)"
       - run: pip install -r requirements.txt
+      - run: make check
       - run: make up
       - run: sudo docker exec clab-netlab-r1 vtysh -c "show interface brief"
       - run: sudo chmod 666 /var/run/docker.sock && make test
       - name: break on purpose, expect failure
         run: |
-          sed -i 's#10.0.12.2/24#10.0.13.2/24#' lab/configs/r2/frr.conf
+          sed -i 's#ip: 10.0.12.2/24#ip: 10.0.13.2/24#' network.yml
+          if make check; then echo "expected check failure"; exit 1; fi
           make up
           if make test; then echo "expected failure"; exit 1; fi
       - run: make down
