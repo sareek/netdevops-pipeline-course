@@ -25,7 +25,7 @@ Terms are added as each day introduces them.
 | **pytest** | The Python tool that finds and runs tests. | `python3 -m pytest -v tests` |
 | **Assertion** | The line in a test that states what must be true. If it isn't, the test fails. | `assert result.returncode == 0` |
 | **Exit code (return code)** | A number every command gives back when it finishes. `0` means success, anything else means a problem. | `ping` returns `0` when replies came back. |
-| **Flaky test** | A test that sometimes passes and sometimes fails with no change, usually because it checks too early. Fixed by waiting for "ready" with a time limit. | Our ping test waits up to about 25 seconds. |
+| **Flaky test** | A test that sometimes passes and sometimes fails with no change, usually because it checks too early. Fixed by waiting for "ready" with a time limit. | Our ping test waits up to about 30 seconds. |
 | **Makefile / make** | A file of short names for long commands. | `make test` |
 | **Git** | Saves every version of your files and who changed what. | `git log` shows the history. |
 | **Repository (repo)** | A project folder tracked by Git, often also stored on GitHub. | This course. |

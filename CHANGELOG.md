@@ -13,3 +13,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Makefile` with `make up`, `make test`, `make down`.
 - Setup guide for Windows (WSL2), Linux and GitHub Codespaces.
 - Day 1 lesson and glossary.
+
+### Fixed
+
+- Ping test now waits up to about 30 seconds for the link, so it doesn't fail on slow starts (seen on GitHub's runner).

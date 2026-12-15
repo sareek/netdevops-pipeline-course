@@ -194,10 +194,10 @@ The test is only useful if it catches mistakes. Let's make the 2 AM typo.
    ```text
    E       AssertionError: r1 cannot reach 10.0.12.2.
    E       AssertionError: r2 cannot reach 10.0.12.1.
-   ============================== 2 failed in 50.12s ==============================
+   ========================= 2 failed in 68.73s (0:01:08) =========================
    ```
 
-   It takes about a minute because the test patiently waits about 25 seconds per router before giving up.
+   It takes about a minute because the test patiently waits about 30 seconds per router before giving up.
 
    Both directions fail: r1 has no one at `.12.2` any more, and r2 doesn't think `10.0.12.1` is on
    its local network.
