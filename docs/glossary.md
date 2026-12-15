@@ -1,0 +1,40 @@
+# Glossary
+
+Every term the course uses, in plain English, with an example where it helps.
+Terms are added as each day introduces them.
+
+| Term | Meaning | Example |
+|------|---------|---------|
+| **Router** | A device that moves traffic between networks. It looks at where a packet is going and sends it out the right port. | Your home Wi-Fi box is a router between your house and the internet. |
+| **Interface** | One network port on a router or computer. | `eth1` is port 1 on our routers. |
+| **Loopback (lo)** | A virtual interface that is always up, used as the router's "name tag" address. | r1's loopback is `1.1.1.1/32`. |
+| **IP address** | The address of an interface, four numbers from 0 to 255. | `10.0.12.1` |
+| **Subnet / prefix (/24)** | How many addresses share the same network. `/24` means the first 3 numbers are the network and the last number is the device, so `10.0.12.0/24` holds `10.0.12.1` to `10.0.12.254`. | r1 (`10.0.12.1`) and r2 (`10.0.12.2`) are both in `10.0.12.0/24`, so they can talk directly. |
+| **Ping** | A tiny "are you there?" message. If the other side answers, the path works. | `ping 10.0.12.2` |
+| **Container** | A small sealed-off box that runs one program with its own network ports, sharing the computer's operating system. Much lighter than a virtual machine. | Each router in our lab is one container. |
+| **Docker** | The program that downloads and runs containers. | `docker ps` lists running containers. |
+| **Image** | The template a container starts from, like an installer. | `frrouting/frr:v8.4.1` |
+| **Containerlab** | A tool that builds a whole practice network from one file listing the routers and cables. | `containerlab deploy -t lab/topology.clab.yml` |
+| **Topology** | The map of a network: which devices exist and how they're connected. | 2 routers, 1 cable. |
+| **FRRouting (FRR)** | Free, open-source router software that speaks BGP and OSPF. Used in real data centers. | Our routers run FRR 8.4.1. |
+| **Daemon** | A program that runs in the background. FRR has one daemon per job. | `zebra` handles interfaces, `ospfd` runs OSPF, `bgpd` runs BGP. |
+| **frr.conf** | The router's configuration file: its settings, in router language. | `ip address 10.0.12.1/24` |
+| **vtysh** | FRR's command line, very close to the Cisco CLI. | `vtysh -c "show interface brief"` |
+| **YAML** | A plain-text format for settings, using indentation and `key: value` lines. Easy for people and programs to read. | `name: netlab` |
+| **Test** | A small program that checks one thing and says PASSED or FAILED. | "r1 can ping r2". |
+| **pytest** | The Python tool that finds and runs tests. | `python3 -m pytest -v tests` |
+| **Assertion** | The line in a test that states what must be true. If it isn't, the test fails. | `assert result.returncode == 0` |
+| **Exit code (return code)** | A number every command gives back when it finishes. `0` means success, anything else means a problem. | `ping` returns `0` when replies came back. |
+| **Flaky test** | A test that sometimes passes and sometimes fails with no change, usually because it checks too early. Fixed by waiting for "ready" with a time limit. | Our ping test waits up to about 30 seconds. |
+| **Makefile / make** | A file of short names for long commands. | `make test` |
+| **Git** | Saves every version of your files and who changed what. | `git log` shows the history. |
+| **Repository (repo)** | A project folder tracked by Git, often also stored on GitHub. | This course. |
+| **Commit** | One saved snapshot of changes, with a message saying what and why. | `feat(lab): add two-router topology` |
+| **Branch** | A separate line of work. You change things on a branch without touching `main` until it's ready. | `day-01` |
+| **main** | The main branch: the approved, working version. | |
+| **Pull request (PR)** | A request to merge a branch into `main`. Others (and automatic tests) can review it first. | "Day 1: two routers that ping each other" |
+| **Merge** | Bringing a branch's commits into `main`. | |
+| **Tag** | A permanent label on one commit, like a bookmark. | `day-01` |
+| **CHANGELOG** | A file listing what changed in each version, newest first. | `CHANGELOG.md` |
+| **CI (Continuous Integration)** | Automatically testing every change as soon as it's proposed. Arrives on Day 3. | |
+| **GitHub Actions** | GitHub's free robot that runs commands (like our tests) on its own machines. Arrives on Day 3. | |
