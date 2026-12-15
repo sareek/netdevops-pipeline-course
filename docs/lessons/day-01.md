@@ -273,7 +273,7 @@ this exact point, even years later.
 - `chore`: housekeeping (Makefile, .gitignore).
 - `fix`: something that was broken.
 
-See all of today's commits with `git log --oneline day-01`.
+See all of today's commits with `git log --oneline main..origin/day-01` (the commits on `day-01` that came before the merge).
 
 ## Next: Day 2
 
