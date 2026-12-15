@@ -1,0 +1,29 @@
+# Containerlab topology: which routers exist and how they are cabled.
+# Think of it as the rack diagram for a tiny 2-router lab.
+#
+#   r1 (eth1) 10.0.12.1/24  ------------  10.0.12.2/24 (eth1) r2
+#
+name: netlab
+
+topology:
+  defaults:
+    kind: linux
+    # FRRouting: a free, open-source router (BGP, OSPF, static routes).
+    # Pinned to one version so the lab behaves the same every time.
+    image: frrouting/frr:v8.4.1
+
+  nodes:
+    r1:
+      binds:
+        - configs/r1/daemons:/etc/frr/daemons
+        - configs/r1/frr.conf:/etc/frr/frr.conf
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+    r2:
+      binds:
+        - configs/r2/daemons:/etc/frr/daemons
+        - configs/r2/frr.conf:/etc/frr/frr.conf
+        - configs/vtysh.conf:/etc/frr/vtysh.conf
+
+  links:
+    # One virtual cable: r1 port eth1 <-> r2 port eth1
+    - endpoints: ["r1:eth1", "r2:eth1"]
