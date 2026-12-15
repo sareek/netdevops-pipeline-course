@@ -1,0 +1,25 @@
+# network.yml: the PLAN for the whole network.
+#
+# This is the only file you edit to change router settings.
+# Run "make render" and scripts/render.py writes every router's frr.conf from it.
+#
+# Format (YAML): "key: value" lines, and indentation (2 spaces) shows what belongs to what.
+
+routers:
+  r1:
+    loopback: 1.1.1.1/32          # the router's "name tag" address
+    interfaces:
+      eth1:
+        ip: 10.0.12.1/24
+        description: link to r2
+
+  r2:
+    loopback: 2.2.2.2/32
+    interfaces:
+      eth1:
+        ip: 10.0.12.2/24
+        description: link to r1
+
+# Which ports are cabled together. Must match the links in lab/topology.clab.yml.
+links:
+  - [r1:eth1, r2:eth1]
