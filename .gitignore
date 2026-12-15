@@ -1,0 +1,7 @@
+# Files Git should never save
+__pycache__/
+.pytest_cache/
+.venv/
+# Containerlab writes a working folder next to the topology file
+lab/clab-*/
+lab/.*.clab.yml.bak
