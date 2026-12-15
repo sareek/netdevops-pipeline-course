@@ -21,6 +21,13 @@ Terms are added as each day introduces them.
 | **frr.conf** | The router's configuration file: its settings, in router language. | `ip address 10.0.12.1/24` |
 | **vtysh** | FRR's command line, very close to the Cisco CLI. | `vtysh -c "show interface brief"` |
 | **YAML** | A plain-text format for settings, using indentation and `key: value` lines. Easy for people and programs to read. | `name: netlab` |
+| **Source of truth** | The one file that's always right; everything else is generated from it. | `network.yml` (Day 2). |
+| **Template** | A file with blanks to fill in. | `hostname {{ name }}` in `templates/frr.conf.j2`. |
+| **Jinja2** | The Python tool that fills templates. `{{ x }}` is a blank, `{% for %}` repeats a block. | `{% for ifname, intf in router.interfaces.items() %}` |
+| **Render** | Fill in a template to get the final text. | `make render` writes both `frr.conf` files. |
+| **Dictionary** | How Python holds YAML data: labels with values, which can hold more labels. | `{"r1": {"loopback": "1.1.1.1/32"}}` |
+| **Offline test** | A test that only reads files and needs no routers, so it takes about 1 second. | `make check` |
+| **Marker (pytest label)** | A label on a test so you can run or skip a group. | `@pytest.mark.lab` on the ping test. |
 | **Test** | A small program that checks one thing and says PASSED or FAILED. | "r1 can ping r2". |
 | **pytest** | The Python tool that finds and runs tests. | `python3 -m pytest -v tests` |
 | **Assertion** | The line in a test that states what must be true. If it isn't, the test fails. | `assert result.returncode == 0` |
