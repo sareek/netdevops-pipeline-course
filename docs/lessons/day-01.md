@@ -194,10 +194,10 @@ The test is only useful if it catches mistakes. Let's make the 2 AM typo.
    ```text
    E       AssertionError: r1 cannot reach 10.0.12.2.
    E       AssertionError: r2 cannot reach 10.0.12.1.
-   ============================== 2 failed in 50.12s ==============================
+   ========================= 2 failed in 68.73s (0:01:08) =========================
    ```
 
-   It takes about a minute because the test patiently waits about 25 seconds per router before giving up.
+   It takes about a minute because the test patiently waits about 30 seconds per router before giving up.
 
    Both directions fail: r1 has no one at `.12.2` any more, and r2 doesn't think `10.0.12.1` is on
    its local network.
@@ -242,11 +242,28 @@ git commit -m "test: add ping test between r1 and r2"
 # ...a few more small commits...
 git push -u origin day-01                  # 3. send the branch to GitHub
 # 4. open a pull request on GitHub: day-01 -> main, with a description
-# 5. merge it, then tag the result:
-git switch main && git pull
-git tag -a day-01 -m "Day 1: two routers and a ping test"
-git push origin day-01
+# 5. merge it: GitHub's "Merge pull request" button, or locally:
+git switch main
+git merge --no-ff day-01                   # --no-ff keeps a "merge" commit that marks the day
+git push origin main
 ```
+
+You can read the real pull request for today, with its before/after description and how it was
+tested, in the repo's **Pull requests** tab (closed): "Day 1: two routers that ping each other, plus a test".
+
+**Your homework: add a tag.** A **tag** is a permanent bookmark on one commit. Real projects tag
+every release (`v1.0`, `v1.1`). Tag the end of Day 1 yourself:
+
+```bash
+git switch main
+git pull
+git tag -a day-01-done -m "Day 1: two routers and a ping test"   # -a = annotated tag, with a message
+git push origin day-01-done
+git tag                                                           # lists your tags
+```
+
+On GitHub, the tag now shows under **Tags**. From now on `git checkout day-01-done` takes you back to
+this exact point, even years later.
 
 **Commit message style:** `type(area): what changed`. Types used in this course:
 
@@ -256,7 +273,7 @@ git push origin day-01
 - `chore`: housekeeping (Makefile, .gitignore).
 - `fix`: something that was broken.
 
-See all of today's commits with `git log --oneline day-01`.
+See all of today's commits with `git log --oneline --graph`: they are the ones drawn under "Merge pull request #1".
 
 ## Next: Day 2
 

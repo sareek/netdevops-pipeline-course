@@ -3,6 +3,21 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-02] - 2026-12-15
+
+### Added
+
+- `network.yml`: one plan file with every router's loopback, interfaces and links.
+- `templates/frr.conf.j2` and `scripts/render.py` (PyYAML + Jinja2): generate each `frr.conf` from the plan; `--check` mode fails when configs drift.
+- 5 offline plan tests: valid IPs, no duplicates, link ends on one subnet, plan matches lab topology, configs match plan.
+- `make render` and `make check`; `make up` renders first. `pytest.ini` with a `lab` marker.
+- Day 2 lesson and new glossary terms.
+
+### Changed
+
+- Router configs are now generated (adds a 2-line "Generated" header; addresses unchanged).
+- Ping test builds its checks from the plan's links instead of a typed list.
+
 ## [day-01] - 2026-12-15
 
 ### Added
@@ -13,3 +28,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Makefile` with `make up`, `make test`, `make down`.
 - Setup guide for Windows (WSL2), Linux and GitHub Codespaces.
 - Day 1 lesson and glossary.
+
+### Fixed
+
+- Ping test now waits up to about 30 seconds for the link, so it doesn't fail on slow starts (seen on GitHub's runner).

@@ -35,17 +35,17 @@ This course builds the fix, step by step:
    - **Try it yourself:** break something on purpose and watch the test catch it.
    - **Check questions:** a few questions with answers, to see if it stuck.
    - **How this day was saved in Git:** the branch, commits and pull request, so you can copy the workflow.
-3. **Compare with the real history:** every day is one pull request and one tag
-   (`day-01`, `day-02`, ...). To see the repo exactly as it was after a day, run
-   `git checkout day-01`. Run `git checkout main` to come back.
+3. **Compare with the real history:** every day is one branch (`day-01`, `day-02`, ...) merged
+   through one pull request, and the branch is kept as a snapshot. To see the repo exactly as it was
+   after a day, run `git checkout day-01`. Run `git checkout main` to come back.
 
 ### Course map
 
 | Day | What you build | Lesson |
 |-----|----------------|--------|
 | 1 | Two practice routers connected by one cable, and a test that they can ping each other | [Day 1](docs/lessons/day-01.md) |
-| 2 | A "plan" file (YAML) that sets the routers' IP addresses, turned into router configs automatically | coming next |
-| 3 | GitHub runs the tests on every proposed change (CI) | coming soon |
+| 2 | A "plan" file (YAML) that sets the routers' IP addresses, turned into router configs automatically | [Day 2](docs/lessons/day-02.md) |
+| 3 | GitHub runs the tests on every proposed change (CI) | coming next |
 | 4 | OSPF routing between the routers, with tests | coming soon |
 | 5 | BGP between the routers, with tests | coming soon |
 | 6 | VLANs, with tests | coming soon |
@@ -60,29 +60,36 @@ This course builds the fix, step by step:
 
 After [setup](docs/setup.md), from the repo folder:
 
+To change the network, edit **`network.yml`** (the plan). Never edit `lab/configs/*/frr.conf` by
+hand: those files are generated from the plan.
+
 ```bash
-make up      # start the 2 practice routers (about 20 seconds)
-make test    # run the tests
+make render  # write the router configs from network.yml
+make check   # fast checks of the plan, no routers needed (about 1 second)
+make up      # render, then start the 2 practice routers (about 20 seconds)
+make test    # run every test: plan checks + pings between the routers
 make down    # stop and delete the routers when you're done
 ```
 
-A good test run ends like this:
+A good `make test` run ends like this:
 
 ```text
 tests/test_day01_ping.py::test_ping[r1-10.0.12.2] PASSED
 tests/test_day01_ping.py::test_ping[r2-10.0.12.1] PASSED
-============================== 2 passed in 4.2s ===============================
+tests/test_day02_plan.py::test_every_ip_is_valid PASSED
+...
+============================== 7 passed in 4.3s ===============================
 ```
 
-`PASSED` means r1 could reach r2 and r2 could reach r1. A `FAILED` line tells you which
-router couldn't reach which address.
+`PASSED` means that check is fine. A `FAILED` line tells you what's wrong, for example
+"r1 cannot reach 10.0.12.2" or "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet".
 
 ### Propose a change (the pull request way)
 
 This is how every change gets into the repo, including the course's own daily work:
 
 1. Make a **branch**, a separate copy of the code to work on: `git switch -c my-change`
-2. Edit a file, for example change an IP address.
+2. Edit a file, for example change an IP address in `network.yml`, then run `make render` and `make check`.
 3. Save the change in Git: `git add .` then `git commit -m "Change r2 address"`
 4. Send it to GitHub: `git push -u origin my-change`
 5. On GitHub, click **Compare & pull request**, then **Create pull request**.
@@ -95,15 +102,19 @@ This is how every change gets into the repo, including the course's own daily wo
 ## What's in the repo
 
 ```text
+network.yml               THE PLAN: every router's addresses and the links. Edit this one.
+templates/frr.conf.j2     router config with blanks, filled in from the plan
+scripts/render.py         fills the template and writes lab/configs/<router>/frr.conf
 lab/topology.clab.yml     the practice network: which routers exist and how they're cabled
-lab/configs/r1/frr.conf   router r1's settings (IP addresses)
-lab/configs/r2/frr.conf   router r2's settings
+lab/configs/r1/frr.conf   router r1's settings (generated from the plan)
+lab/configs/r2/frr.conf   router r2's settings (generated from the plan)
 lab/configs/*/daemons     which routing programs start inside each router
 tests/                    the automatic checks (Python + pytest)
+pytest.ini                pytest settings (the "lab" label for tests that need routers)
 docs/setup.md             install guide, from zero
 docs/lessons/             one lesson per day
 docs/glossary.md          every term in plain English
-Makefile                  short commands: make up, make test, make down
+Makefile                  short commands: make render, check, up, test, down
 PLAN.md                   where the course is and what comes next
 CHANGELOG.md              what changed on each day
 ```
@@ -114,4 +125,5 @@ CHANGELOG.md              what changed on each day
 - [FRRouting (FRR)](https://frrouting.org): a free router that speaks OSPF and BGP, like the routers in real networks.
 - [Docker](https://www.docker.com): runs each router as a container.
 - [Python](https://www.python.org) and [pytest](https://pytest.org): write and run the tests.
+- [PyYAML](https://pyyaml.org) and [Jinja2](https://jinja.palletsprojects.com) (from Day 2): read the plan and fill in config templates.
 - [GitHub Actions](https://docs.github.com/actions) (from Day 3): runs the tests for you on every change.
