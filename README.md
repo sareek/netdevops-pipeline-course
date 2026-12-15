@@ -35,9 +35,9 @@ This course builds the fix, step by step:
    - **Try it yourself:** break something on purpose and watch the test catch it.
    - **Check questions:** a few questions with answers, to see if it stuck.
    - **How this day was saved in Git:** the branch, commits and pull request, so you can copy the workflow.
-3. **Compare with the real history:** every day is one pull request and one tag
-   (`day-01`, `day-02`, ...). To see the repo exactly as it was after a day, run
-   `git checkout day-01`. Run `git checkout main` to come back.
+3. **Compare with the real history:** every day is one branch (`day-01`, `day-02`, ...) merged
+   through one pull request, and the branch is kept as a snapshot. To see the repo exactly as it was
+   after a day, run `git checkout day-01`. Run `git checkout main` to come back.
 
 ### Course map
 

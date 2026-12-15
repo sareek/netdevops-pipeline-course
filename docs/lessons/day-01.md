@@ -242,11 +242,28 @@ git commit -m "test: add ping test between r1 and r2"
 # ...a few more small commits...
 git push -u origin day-01                  # 3. send the branch to GitHub
 # 4. open a pull request on GitHub: day-01 -> main, with a description
-# 5. merge it, then tag the result:
-git switch main && git pull
-git tag -a day-01 -m "Day 1: two routers and a ping test"
-git push origin day-01
+# 5. merge it: GitHub's "Merge pull request" button, or locally:
+git switch main
+git merge --no-ff day-01                   # --no-ff keeps a "merge" commit that marks the day
+git push origin main
 ```
+
+You can read the real pull request for today, with its before/after description and how it was
+tested, in the repo's **Pull requests** tab (closed): "Day 1: two routers that ping each other, plus a test".
+
+**Your homework: add a tag.** A **tag** is a permanent bookmark on one commit. Real projects tag
+every release (`v1.0`, `v1.1`). Tag the end of Day 1 yourself:
+
+```bash
+git switch main
+git pull
+git tag -a day-01-done -m "Day 1: two routers and a ping test"   # -a = annotated tag, with a message
+git push origin day-01-done
+git tag                                                           # lists your tags
+```
+
+On GitHub, the tag now shows under **Tags**. From now on `git checkout day-01-done` takes you back to
+this exact point, even years later.
 
 **Commit message style:** `type(area): what changed`. Types used in this course:
 
