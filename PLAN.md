@@ -8,8 +8,8 @@ This file is the build log. Anyone (or any future session) continuing the course
 |-----|-------|--------|-----|
 | 1 | Two FRR routers, one link, ping test | Done 2026-12-15 (PR #1) | branch `day-01` |
 | 2 | Plan file (`network.yml`) + Jinja2 templates render `frr.conf` | Done 2026-12-15 (PR #4) | branch `day-02` |
-| 3 | GitHub Actions: deploy lab + run tests on every pull request | Next | |
-| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | | |
+| 3 | GitHub Actions: deploy lab + run tests on every pull request | Done 2026-12-16 (PR open) | branch `day-03` |
+| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Next | |
 | 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | | |
 | 6 | VLANs (add a switch/host side), tests | | |
 | 7 | README diagram, finished guide | | |
@@ -22,22 +22,24 @@ This file is the build log. Anyone (or any future session) continuing the course
 - Merge with a merge commit (keeps the day's commits visible). Keep branch `day-NN` as the day's snapshot.
 - Tags and branch deletes can't be pushed from Claude's build environment, so tagging is the learner's homework (`day-NN-done`).
 - Real-lab check: Containerlab can't run in Claude's sandbox (no kernel modules), so each day is checked
-  locally with plain Docker and then on a GitHub runner. From Day 3 the CI workflow does this on every PR.
+  locally with plain Docker and then on a GitHub runner. Since Day 3, CI (`.github/workflows/ci.yml`) does
+  this on every PR: a day's PR must show both CI jobs green before Sarik is asked to merge.
+- Merging: Sarik decides. Each day's report asks him whether to merge that day's PR; merge only on his yes
+  for that day. Scheduled runs never merge.
 - Leftover branch `ci-check-day01` (temporary runner check, Day 1) can be deleted on GitHub.
 - Each day adds `docs/lessons/day-NN.md` with: goal, why, new words, files, steps with expected
   output, "if this fails", try it yourself, check questions with answers, how it was saved in Git, next day.
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
 - Run the lab and the tests before merging. Router image pinned: `frrouting/frr:v8.4.1` (Docker Hub).
 
-## Day 3 details (next)
+## Day 4 details (next)
 
-- Add `.github/workflows/ci.yml`, triggered on `pull_request` and on `push` to `main`.
-- Job 1 `check` (fast, no routers): setup-python 3.12, `pip install -r requirements.txt`, `make check`.
-- Job 2 `lab` (needs: check): install Containerlab (`bash -c "$(curl -sL https://get.containerlab.dev)"`),
-  `make up`, `sudo chmod 666 /var/run/docker.sock` (or run pytest with sudo), `make test`, `make down` with `if: always()`.
-  This exact sequence passed on ubuntu-24.04 on Day 1 (temporary branch ci-check-day01).
-- README: CI badge, "read the green check / red X" section with screenshots-in-words.
-- Lesson: what CI is, workflow YAML line by line, triggers, jobs vs steps, "needs", logs; exercise: open a PR
-  with r2 on 10.0.13.2 and watch the `check` job fail in about 30 s while `lab` never starts.
-- Repo became PUBLIC on Dec 15 (Sarik's change): Actions minutes are free and unlimited.
-- During a scheduled refresh no merge is allowed: open the PR and leave the merge to Sarik.
+- Turn on the `ospfd` daemon in `lab/configs/*/daemons` (generate daemons from the plan or edit both).
+- Plan: add an `ospf:` section per router (router-id = loopback, area 0, interfaces eth1 + lo). Template renders
+  `router ospf` and `ip ospf area 0` lines; eth1 as point-to-point to speed up adjacency.
+- Offline tests: every OSPF router has a router-id, router-ids are unique, both ends of a link are in the same area.
+- Lab tests (marked `lab`): `show ip ospf neighbor json` shows Full on both routers (wait up to about 60 s),
+  r1 has an OSPF route to 2.2.2.2/32 and back, and `ping -I lo` loopback to loopback works.
+- Lesson: what routing is, why the loopbacks were unreachable on Days 1 to 3, OSPF neighbors and states in
+  plain words; exercise: put r2's eth1 in area 1 and watch CI fail.
+- CI already runs everything; the Day 4 PR must show both jobs green before asking Sarik to merge.

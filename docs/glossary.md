@@ -43,5 +43,15 @@ Terms are added as each day introduces them.
 | **Merge** | Bringing a branch's commits into `main`. | |
 | **Tag** | A permanent label on one commit, like a bookmark. | `day-01` |
 | **CHANGELOG** | A file listing what changed in each version, newest first. | `CHANGELOG.md` |
-| **CI (Continuous Integration)** | Automatically testing every change as soon as it's proposed. Arrives on Day 3. | |
-| **GitHub Actions** | GitHub's free robot that runs commands (like our tests) on its own machines. Arrives on Day 3. | |
+| **CI (Continuous Integration)** | Automatically testing every change as soon as it's proposed. | Every pull request runs `make check` and `make test` on GitHub. |
+| **GitHub Actions** | GitHub's free robot that runs commands (like our tests) on its own machines. | Runs `.github/workflows/ci.yml`. |
+| **Workflow** | One recipe for GitHub Actions, a YAML file in `.github/workflows/`. | `ci.yml` |
+| **Trigger** | What starts a workflow, written under `on:`. | `pull_request`, `push` to `main` |
+| **Runner** | The fresh computer GitHub lends for one workflow run, wiped afterwards. | `runs-on: ubuntu-24.04` |
+| **Job** | A group of steps that runs on one runner. | `check` and `lab` |
+| **Step** | One command (`run:`) or ready-made action (`uses:`) inside a job. Steps run in order. | `run: make check` |
+| **Action** | A ready-made step someone else wrote, used with `uses:`. | `actions/checkout@v4` downloads the code. |
+| **needs** | Makes a job wait for another job and start only if it passed. | `lab` has `needs: check`. |
+| **Status check** | The green check or red X a workflow puts on a pull request. | `✓ CI / Check the plan (no routers)` |
+| **Badge** | A small picture in the README showing whether `main` currently passes CI. | The "CI passing" badge at the top. |
+| **Log** | The full text output of a step, kept on GitHub to read why something failed. | Click **Details** on a red check. |
