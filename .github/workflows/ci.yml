@@ -1,0 +1,76 @@
+# CI = Continuous Integration: GitHub tests every proposed change by itself.
+# This file tells GitHub Actions WHEN to run (on:) and WHAT to run (jobs:).
+# Day 3 lesson explains every line: docs/lessons/day-03.md
+
+name: CI
+
+on:
+  pull_request:          # every time a pull request is opened or gets a new commit
+  push:
+    branches: [main]     # and every time something lands on main
+  workflow_dispatch:     # plus a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read         # the robot may read the code, nothing more
+
+concurrency:             # a new commit on the same branch cancels the older, now useless run
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the plan (no routers)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the Python packages
+        run: pip install -r requirements.txt
+
+      - name: Fast checks of the plan (make check)
+        run: make check
+
+  lab:
+    name: Start the routers and test them
+    needs: check         # only starts if "check" passed: no point starting routers for a broken plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the Python packages
+        run: pip install -r requirements.txt
+
+      - name: Install Containerlab
+        run: bash -c "$(curl -sL https://get.containerlab.dev)"
+
+      - name: Start the practice routers (make up)
+        run: make up
+
+      - name: Show r1's interfaces (handy when a test fails)
+        run: sudo docker exec clab-netlab-r1 vtysh -c "show interface brief"
+
+      - name: Let the tests talk to Docker
+        run: sudo chmod 666 /var/run/docker.sock
+
+      - name: Run every test (make test)
+        run: make test
+
+      - name: Stop the routers (make down)
+        if: always()     # run this even when a test failed, so nothing is left running
+        run: make down
