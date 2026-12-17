@@ -48,8 +48,8 @@ This course builds the fix, step by step:
 | 1 | Two practice routers connected by one cable, and a test that they can ping each other | [Day 1](docs/lessons/day-01.md) |
 | 2 | A "plan" file (YAML) that sets the routers' IP addresses, turned into router configs automatically | [Day 2](docs/lessons/day-02.md) |
 | 3 | GitHub runs the tests on every proposed change (CI) | [Day 3](docs/lessons/day-03.md) |
-| 4 | OSPF routing between the routers, with tests | coming next |
-| 5 | BGP between the routers, with tests | coming soon |
+| 4 | OSPF routing between the routers, with tests | [Day 4](docs/lessons/day-04.md) |
+| 5 | BGP between the routers, with tests | coming next |
 | 6 | VLANs, with tests | coming soon |
 | 7 | Network diagram and a finished guide | coming soon |
 | 8 | Demo: a bad change gets blocked automatically | coming soon |
@@ -69,7 +69,7 @@ hand: those files are generated from the plan.
 make render  # write the router configs from network.yml
 make check   # fast checks of the plan, no routers needed (about 1 second)
 make up      # render, then start the 2 practice routers (about 20 seconds)
-make test    # run every test: plan checks + pings between the routers
+make test    # run every test: plan checks, pings and OSPF checks on the routers
 make down    # stop and delete the routers when you're done
 ```
 
@@ -80,11 +80,14 @@ tests/test_day01_ping.py::test_ping[r1-10.0.12.2] PASSED
 tests/test_day01_ping.py::test_ping[r2-10.0.12.1] PASSED
 tests/test_day02_plan.py::test_every_ip_is_valid PASSED
 ...
-============================== 7 passed in 4.3s ===============================
+tests/test_day04_ospf.py::test_ospf_neighbor_is_full[r1-2.2.2.2] PASSED
+...
+============================== 15 passed in 9.64s ===============================
 ```
 
 `PASSED` means that check is fine. A `FAILED` line tells you what's wrong, for example
-"r1 cannot reach 10.0.12.2" or "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet".
+"r1 cannot reach 10.0.12.2", "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet" or
+"r1 has no Full OSPF neighbor 2.2.2.2".
 
 ### Propose a change (the pull request way)
 

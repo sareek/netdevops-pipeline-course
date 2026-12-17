@@ -55,3 +55,16 @@ Terms are added as each day introduces them.
 | **Status check** | The green check or red X a workflow puts on a pull request. | `✓ CI / Check the plan (no routers)` |
 | **Badge** | A small picture in the README showing whether `main` currently passes CI. | The "CI passing" badge at the top. |
 | **Log** | The full text output of a step, kept on GitHub to read why something failed. | Click **Details** on a red check. |
+| **Route** | One line in a router's table: where to send traffic for one destination. | "To reach 2.2.2.2/32, send to 10.0.12.2 out of eth1." |
+| **Routing table** | A router's list of routes. | `show ip route` |
+| **Connected route** | A route the router knows because it's plugged into that subnet. Marked `C`. | `C>* 10.0.12.0/24 is directly connected, eth1` |
+| **Static route** | A route a person types in by hand. | `ip route 2.2.2.2/32 10.0.12.2` |
+| **Routing protocol** | Routers talking to each other to share routes automatically. | OSPF, BGP |
+| **OSPF** | Open Shortest Path First: a routing protocol used inside one network. Marked `O` in the routing table. | Day 4 |
+| **Router ID** | The name a router uses in OSPF or BGP, written like an IP address. We use the loopback. | r1 is `1.1.1.1` |
+| **Hello** | A small "I'm here" message OSPF sends out of each port (every 10 seconds) to find neighbors. | |
+| **OSPF neighbor** | A router on the other end of a cable that also runs OSPF and agrees on the settings. | r1's neighbor is `2.2.2.2`. |
+| **Full** | The OSPF neighbor state that means both routers have swapped their maps of the network. | `Full/-` |
+| **OSPF area** | A group of routers that share one map. Both ends of a cable must be in the same area. | Area `0` |
+| **Point-to-point** | An OSPF setting for a cable with exactly 2 routers, so they become Full faster. | `ip ospf network point-to-point` |
+| **JSON** | A text format programs read easily, with labels and values. FRR prints any `show` command as JSON when you add `json`. | `show ip ospf neighbor json` |

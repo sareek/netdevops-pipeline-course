@@ -8,9 +8,9 @@ This file is the build log. Anyone (or any future session) continuing the course
 |-----|-------|--------|-----|
 | 1 | Two FRR routers, one link, ping test | Done 2026-12-15 (PR #1) | branch `day-01` |
 | 2 | Plan file (`network.yml`) + Jinja2 templates render `frr.conf` | Done 2026-12-15 (PR #4) | branch `day-02` |
-| 3 | GitHub Actions: deploy lab + run tests on every pull request | Done 2026-12-16 (PR open) | branch `day-03` |
-| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Next | |
-| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | | |
+| 3 | GitHub Actions: deploy lab + run tests on every pull request | Done 2026-12-16 (PR #5) | branch `day-03` |
+| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Done 2026-12-17 (PR open) | branch `day-04` |
+| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Next | |
 | 6 | VLANs (add a switch/host side), tests | | |
 | 7 | README diagram, finished guide | | |
 | 8 | Demo PR with a bad change that CI blocks | | |
@@ -32,14 +32,19 @@ This file is the build log. Anyone (or any future session) continuing the course
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
 - Run the lab and the tests before merging. Router image pinned: `frrouting/frr:v8.4.1` (Docker Hub).
 
-## Day 4 details (next)
+## Day 5 details (next)
 
-- Turn on the `ospfd` daemon in `lab/configs/*/daemons` (generate daemons from the plan or edit both).
-- Plan: add an `ospf:` section per router (router-id = loopback, area 0, interfaces eth1 + lo). Template renders
-  `router ospf` and `ip ospf area 0` lines; eth1 as point-to-point to speed up adjacency.
-- Offline tests: every OSPF router has a router-id, router-ids are unique, both ends of a link are in the same area.
-- Lab tests (marked `lab`): `show ip ospf neighbor json` shows Full on both routers (wait up to about 60 s),
-  r1 has an OSPF route to 2.2.2.2/32 and back, and `ping -I lo` loopback to loopback works.
-- Lesson: what routing is, why the loopbacks were unreachable on Days 1 to 3, OSPF neighbors and states in
-  plain words; exercise: put r2's eth1 in area 1 and watch CI fail.
-- CI already runs everything; the Day 4 PR must show both jobs green before asking Sarik to merge.
+- Turn on `bgpd` in both `lab/configs/*/daemons`.
+- Plan: add `bgp: {asn: 65001}` (r1) and `{asn: 65002}` (r2). Neighbors come from the plan's links: each
+  router peers with the eth1 address at the other end, using the other router's ASN.
+- Template: `router bgp <asn>`, `bgp router-id <loopback>`, `no bgp ebgp-requires-policy` (FRR 8 blocks eBGP
+  routes without a policy; explain why in the lesson, or add a simple allow-all route-map instead), one
+  `neighbor <ip> remote-as <asn>`, and `address-family ipv4 unicast` / `network <loopback>`.
+- Teaching angle: OSPF is inside one network; BGP is between networks (companies, ISPs). Keep OSPF on, so the
+  lesson can show `O` and `B` routes side by side and explain administrative distance (110 vs 20).
+- Offline tests: ASNs are whole numbers in the private range 64512 to 65534, both ends of an eBGP link have
+  different ASNs, every BGP router has a loopback to announce.
+- Lab tests (marked `lab`): `show bgp summary json` peer state Established (wait up to 60 s), each router
+  receives the other's loopback in `show bgp ipv4 unicast json`.
+- Exercise: give r2 the wrong `remote-as` on r1's side (or same ASN on both) and watch CI's `check` job fail.
+- Merging: ask Sarik first; the Day 5 PR must show both CI jobs green.
