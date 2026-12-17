@@ -1,5 +1,7 @@
 # Network CI/CD Course: test every network change before it goes live
 
+[![CI](https://github.com/sareek/netdevops-pipeline-course/actions/workflows/ci.yml/badge.svg)](https://github.com/sareek/netdevops-pipeline-course/actions/workflows/ci.yml)
+
 A free, hands-on course that builds a small **network automation pipeline** one day at a time.
 You start with two practice routers and end with a GitHub repo that **automatically tests every
 network change and blocks the bad ones**, the way network teams at large companies work.
@@ -45,9 +47,9 @@ This course builds the fix, step by step:
 |-----|----------------|--------|
 | 1 | Two practice routers connected by one cable, and a test that they can ping each other | [Day 1](docs/lessons/day-01.md) |
 | 2 | A "plan" file (YAML) that sets the routers' IP addresses, turned into router configs automatically | [Day 2](docs/lessons/day-02.md) |
-| 3 | GitHub runs the tests on every proposed change (CI) | coming next |
-| 4 | OSPF routing between the routers, with tests | coming soon |
-| 5 | BGP between the routers, with tests | coming soon |
+| 3 | GitHub runs the tests on every proposed change (CI) | [Day 3](docs/lessons/day-03.md) |
+| 4 | OSPF routing between the routers, with tests | [Day 4](docs/lessons/day-04.md) |
+| 5 | BGP between the routers, with tests | coming next |
 | 6 | VLANs, with tests | coming soon |
 | 7 | Network diagram and a finished guide | coming soon |
 | 8 | Demo: a bad change gets blocked automatically | coming soon |
@@ -67,7 +69,7 @@ hand: those files are generated from the plan.
 make render  # write the router configs from network.yml
 make check   # fast checks of the plan, no routers needed (about 1 second)
 make up      # render, then start the 2 practice routers (about 20 seconds)
-make test    # run every test: plan checks + pings between the routers
+make test    # run every test: plan checks, pings and OSPF checks on the routers
 make down    # stop and delete the routers when you're done
 ```
 
@@ -78,11 +80,14 @@ tests/test_day01_ping.py::test_ping[r1-10.0.12.2] PASSED
 tests/test_day01_ping.py::test_ping[r2-10.0.12.1] PASSED
 tests/test_day02_plan.py::test_every_ip_is_valid PASSED
 ...
-============================== 7 passed in 4.3s ===============================
+tests/test_day04_ospf.py::test_ospf_neighbor_is_full[r1-2.2.2.2] PASSED
+...
+============================== 15 passed in 9.64s ===============================
 ```
 
 `PASSED` means that check is fine. A `FAILED` line tells you what's wrong, for example
-"r1 cannot reach 10.0.12.2" or "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet".
+"r1 cannot reach 10.0.12.2", "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet" or
+"r1 has no Full OSPF neighbor 2.2.2.2".
 
 ### Propose a change (the pull request way)
 
@@ -93,9 +98,35 @@ This is how every change gets into the repo, including the course's own daily wo
 3. Save the change in Git: `git add .` then `git commit -m "Change r2 address"`
 4. Send it to GitHub: `git push -u origin my-change`
 5. On GitHub, click **Compare & pull request**, then **Create pull request**.
-6. From Day 3 on, GitHub tests the change by itself and shows a green check (safe to merge)
-   or a red X (something broke, with the reason). Until then you run `make test` yourself.
-7. If it's green, click **Merge pull request**.
+6. GitHub tests the change by itself (see [Read the green check or the red X](#read-the-green-check-or-the-red-x)).
+7. If it's green, click **Merge pull request**. If it's red, fix the branch and push again:
+   GitHub tests the new commit by itself.
+
+
+### Read the green check or the red X
+
+Every pull request runs the **CI** workflow (`.github/workflows/ci.yml`) on GitHub's machines, for free.
+At the bottom of the pull request you'll see two lines:
+
+```text
+✓ CI / Check the plan (no routers)            Successful in 10s
+✓ CI / Start the routers and test them        Successful in 41s
+```
+
+- **Check the plan** runs `make check`: the plan tests, no routers. About 10 seconds.
+- **Start the routers and test them** runs `make up`, `make test`, `make down`. Under a minute.
+  It only starts if the first line passed.
+
+A broken change looks like this instead:
+
+```text
+✗ CI / Check the plan (no routers)            Failing after 10s
+○ CI / Start the routers and test them        Skipped
+```
+
+Click **Details** next to the red line, then the red step, to read the reason, for example
+`r1:eth1 is in 10.0.12.0/24 but r2:eth1 is in 10.0.13.0/24`. The badge at the top of this page
+shows whether `main` itself is green right now.
 
 ---
 
@@ -115,6 +146,7 @@ docs/setup.md             install guide, from zero
 docs/lessons/             one lesson per day
 docs/glossary.md          every term in plain English
 Makefile                  short commands: make render, check, up, test, down
+.github/workflows/ci.yml  CI: what GitHub runs on every pull request
 PLAN.md                   where the course is and what comes next
 CHANGELOG.md              what changed on each day
 ```

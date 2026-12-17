@@ -43,5 +43,28 @@ Terms are added as each day introduces them.
 | **Merge** | Bringing a branch's commits into `main`. | |
 | **Tag** | A permanent label on one commit, like a bookmark. | `day-01` |
 | **CHANGELOG** | A file listing what changed in each version, newest first. | `CHANGELOG.md` |
-| **CI (Continuous Integration)** | Automatically testing every change as soon as it's proposed. Arrives on Day 3. | |
-| **GitHub Actions** | GitHub's free robot that runs commands (like our tests) on its own machines. Arrives on Day 3. | |
+| **CI (Continuous Integration)** | Automatically testing every change as soon as it's proposed. | Every pull request runs `make check` and `make test` on GitHub. |
+| **GitHub Actions** | GitHub's free robot that runs commands (like our tests) on its own machines. | Runs `.github/workflows/ci.yml`. |
+| **Workflow** | One recipe for GitHub Actions, a YAML file in `.github/workflows/`. | `ci.yml` |
+| **Trigger** | What starts a workflow, written under `on:`. | `pull_request`, `push` to `main` |
+| **Runner** | The fresh computer GitHub lends for one workflow run, wiped afterwards. | `runs-on: ubuntu-24.04` |
+| **Job** | A group of steps that runs on one runner. | `check` and `lab` |
+| **Step** | One command (`run:`) or ready-made action (`uses:`) inside a job. Steps run in order. | `run: make check` |
+| **Action** | A ready-made step someone else wrote, used with `uses:`. | `actions/checkout@v4` downloads the code. |
+| **needs** | Makes a job wait for another job and start only if it passed. | `lab` has `needs: check`. |
+| **Status check** | The green check or red X a workflow puts on a pull request. | `✓ CI / Check the plan (no routers)` |
+| **Badge** | A small picture in the README showing whether `main` currently passes CI. | The "CI passing" badge at the top. |
+| **Log** | The full text output of a step, kept on GitHub to read why something failed. | Click **Details** on a red check. |
+| **Route** | One line in a router's table: where to send traffic for one destination. | "To reach 2.2.2.2/32, send to 10.0.12.2 out of eth1." |
+| **Routing table** | A router's list of routes. | `show ip route` |
+| **Connected route** | A route the router knows because it's plugged into that subnet. Marked `C`. | `C>* 10.0.12.0/24 is directly connected, eth1` |
+| **Static route** | A route a person types in by hand. | `ip route 2.2.2.2/32 10.0.12.2` |
+| **Routing protocol** | Routers talking to each other to share routes automatically. | OSPF, BGP |
+| **OSPF** | Open Shortest Path First: a routing protocol used inside one network. Marked `O` in the routing table. | Day 4 |
+| **Router ID** | The name a router uses in OSPF or BGP, written like an IP address. We use the loopback. | r1 is `1.1.1.1` |
+| **Hello** | A small "I'm here" message OSPF sends out of each port (every 10 seconds) to find neighbors. | |
+| **OSPF neighbor** | A router on the other end of a cable that also runs OSPF and agrees on the settings. | r1's neighbor is `2.2.2.2`. |
+| **Full** | The OSPF neighbor state that means both routers have swapped their maps of the network. | `Full/-` |
+| **OSPF area** | A group of routers that share one map. Both ends of a cable must be in the same area. | Area `0` |
+| **Point-to-point** | An OSPF setting for a cable with exactly 2 routers, so they become Full faster. | `ip ospf network point-to-point` |
+| **JSON** | A text format programs read easily, with labels and values. FRR prints any `show` command as JSON when you add `json`. | `show ip ospf neighbor json` |

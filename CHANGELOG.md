@@ -3,6 +3,29 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-04] - 2026-12-17
+
+### Added
+
+- OSPF on r1 and r2: `ospf_area: 0` in `network.yml`; the template adds `ip ospf area`, point-to-point cables and `router ospf` with the loopback as router ID; `ospfd` turned on in both `daemons` files.
+- 2 offline tests (areas are whole numbers; both ends of a cable share an area) and 6 lab tests (neighbor Full, loopback routes come from OSPF, loopback-to-loopback ping). 15 tests in total.
+- `vtysh_json()` test helper that reads FRR's JSON output.
+- Day 4 lesson and new glossary terms (route, routing table, OSPF, router ID, neighbor, Full, area, JSON and more).
+
+### Changed
+
+- r1 and r2 can now reach each other's loopbacks (`1.1.1.1`, `2.2.2.2`), learned by OSPF.
+
+## [day-03] - 2026-12-16
+
+### Added
+
+- `.github/workflows/ci.yml`: GitHub Actions CI on every pull request, every push to `main`, and on demand.
+  Job `check` runs `make check` (about 10 seconds); job `lab` (needs `check`) installs Containerlab, runs
+  `make up`, `make test` and always `make down` (under a minute).
+- README: CI badge and a "Read the green check or the red X" section.
+- Day 3 lesson and new glossary terms (workflow, trigger, runner, job, step, action, needs, status check, badge, log).
+
 ## [day-02] - 2026-12-15
 
 ### Added

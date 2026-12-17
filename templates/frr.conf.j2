@@ -8,10 +8,22 @@ no ipv6 forwarding
 interface {{ ifname }}
  description {{ intf.description }}
  ip address {{ intf.ip }}
+{% if router.ospf_area is defined %}
+ ip ospf area {{ router.ospf_area }}
+ ip ospf network point-to-point
+{% endif %}
 !
 {% endfor %}
 interface lo
  ip address {{ router.loopback }}
+{% if router.ospf_area is defined %}
+ ip ospf area {{ router.ospf_area }}
+{% endif %}
 !
+{% if router.ospf_area is defined %}
+router ospf
+ ospf router-id {{ router.loopback.split("/")[0] }}
+!
+{% endif %}
 line vty
 !
