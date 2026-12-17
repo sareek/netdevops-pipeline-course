@@ -3,6 +3,7 @@
 pytest loads this file automatically before running any test, so every
 test file can use the `router` fixture defined here.
 """
+import json
 import subprocess
 
 import pytest
@@ -32,6 +33,16 @@ class Router:
     def vtysh(self, show_command):
         """Run a router CLI command, e.g. vtysh("show interface brief")."""
         return self.run("vtysh", "-c", show_command)
+
+    def vtysh_json(self, show_command):
+        """Run a router CLI command that ends in "json" and return it as Python data.
+
+        Example: vtysh_json("show ip ospf neighbor json") -> {"neighbors": {...}}
+        Machine-readable output is much safer to test than the text a human reads.
+        """
+        result = self.vtysh(show_command)
+        assert result.returncode == 0, f"{self.name}: '{show_command}' failed: {result.stderr}"
+        return json.loads(result.stdout or "{}")
 
 
 @pytest.fixture
