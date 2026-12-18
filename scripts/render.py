@@ -10,6 +10,7 @@ How it works, in 3 steps:
     3. Write the result to lab/configs/<router>/frr.conf (or, with --check, compare).
 """
 import argparse
+import ipaddress
 import sys
 from pathlib import Path
 
@@ -28,6 +29,27 @@ def load_plan(path=PLAN_FILE):
         return yaml.safe_load(f)
 
 
+def bgp_neighbors(plan, name):
+    """Who router `name` talks BGP with: the BGP router at the other end of each of its cables.
+
+    Returns a list like [{"name": "r2", "ip": "10.0.12.2", "asn": 65002}].
+    The neighbor's IP is the address on ITS port of the shared cable, so the
+    two routers can reach each other without any routing at all.
+    """
+    neighbors = []
+    for end_a, end_b in plan["links"]:
+        for here, there in ((end_a, end_b), (end_b, end_a)):
+            if here.split(":")[0] != name:
+                continue
+            other_name, other_port = there.split(":")
+            other = plan["routers"][other_name]
+            if "bgp" not in other:
+                continue
+            ip = ipaddress.ip_interface(other["interfaces"][other_port]["ip"]).ip
+            neighbors.append({"name": other_name, "ip": str(ip), "asn": other["bgp"]["asn"]})
+    return neighbors
+
+
 def render_all(plan):
     """Return {router name: config text} for every router in the plan."""
     env = Environment(
@@ -39,7 +61,8 @@ def render_all(plan):
     )
     template = env.get_template("frr.conf.j2")
     return {
-        name: template.render(name=name, router=router)
+        name: template.render(name=name, router=router,
+                              bgp_neighbors=bgp_neighbors(plan, name))
         for name, router in plan["routers"].items()
     }
 
