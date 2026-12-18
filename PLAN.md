@@ -9,9 +9,9 @@ This file is the build log. Anyone (or any future session) continuing the course
 | 1 | Two FRR routers, one link, ping test | Done 2026-12-15 (PR #1) | branch `day-01` |
 | 2 | Plan file (`network.yml`) + Jinja2 templates render `frr.conf` | Done 2026-12-15 (PR #4) | branch `day-02` |
 | 3 | GitHub Actions: deploy lab + run tests on every pull request | Done 2026-12-16 (PR #5) | branch `day-03` |
-| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Done 2026-12-17 (PR open) | branch `day-04` |
-| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Next | |
-| 6 | VLANs (add a switch/host side), tests | | |
+| 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Done 2026-12-17 (PR #6) | branch `day-04` |
+| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Done 2026-12-18 (PR open) | branch `day-05` |
+| 6 | VLANs (add a switch/host side), tests | Next | |
 | 7 | README diagram, finished guide | | |
 | 8 | Demo PR with a bad change that CI blocks | | |
 
@@ -32,19 +32,27 @@ This file is the build log. Anyone (or any future session) continuing the course
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
 - Run the lab and the tests before merging. Router image pinned: `frrouting/frr:v8.4.1` (Docker Hub).
 
-## Day 5 details (next)
+## Day 6 details (next)
 
-- Turn on `bgpd` in both `lab/configs/*/daemons`.
-- Plan: add `bgp: {asn: 65001}` (r1) and `{asn: 65002}` (r2). Neighbors come from the plan's links: each
-  router peers with the eth1 address at the other end, using the other router's ASN.
-- Template: `router bgp <asn>`, `bgp router-id <loopback>`, `no bgp ebgp-requires-policy` (FRR 8 blocks eBGP
-  routes without a policy; explain why in the lesson, or add a simple allow-all route-map instead), one
-  `neighbor <ip> remote-as <asn>`, and `address-family ipv4 unicast` / `network <loopback>`.
-- Teaching angle: OSPF is inside one network; BGP is between networks (companies, ISPs). Keep OSPF on, so the
-  lesson can show `O` and `B` routes side by side and explain administrative distance (110 vs 20).
-- Offline tests: ASNs are whole numbers in the private range 64512 to 65534, both ends of an eBGP link have
-  different ASNs, every BGP router has a loopback to announce.
-- Lab tests (marked `lab`): `show bgp summary json` peer state Established (wait up to 60 s), each router
-  receives the other's loopback in `show bgp ipv4 unicast json`.
-- Exercise: give r2 the wrong `remote-as` on r1's side (or same ASN on both) and watch CI's `check` job fail.
-- Merging: ask Sarik first; the Day 5 PR must show both CI jobs green.
+- Goal: a switch with hosts, split into VLANs, and r1 routes between them ("router on a stick").
+- Lab: add a Linux bridge node `sw1` (VLAN-aware bridge, `vlan_filtering 1`) and two hosts `h10`, `h20`
+  (`alpine` or `network-multitool` image, pinned), cabled to `sw1`. r1 gets a new port `eth2` to `sw1` as a
+  trunk, with sub-interfaces `eth2.10` and `eth2.20` (VLAN 10 and 20, gateway addresses).
+  Check first that FRR's container can carry sub-interfaces in Containerlab (create them with `ip link` in
+  the topology's `exec`, FRR only adds the addresses).
+- Plan: a `vlans:` section (id, name, subnet, gateway on r1) and host ports (`access` VLAN). Render the
+  switch's and hosts' setup from the plan too, so the plan stays the single source of truth.
+- Offline tests: VLAN ids 1 to 4094 and unique, each host's IP is inside its VLAN's subnet, gateway inside
+  the subnet, no two VLANs share a subnet.
+- Lab tests: each host pings its gateway; h10 reaches h20 only through r1 (traceroute shows the gateway hop);
+  r2 reaches each VLAN subnet (r1 announces the VLAN subnets in BGP, so the Day 5 work is reused).
+- Exercise: put h20 in VLAN 10 by mistake (wrong subnet), watch `check` fail.
+- Keep CI time under about 2 minutes. Merging: ask Sarik first; both CI jobs green.
+
+## Day 5 notes (done)
+
+- Neighbors come from `links` via `render.bgp_neighbors()`, used by both the template and the lab tests.
+- With OSPF and eBGP both on, the loopback route in use is BGP's (distance 20); Day 4's route test was
+  changed to look for an OSPF route among the entries, since FRR's JSON order isn't a promise.
+- Break case checked: same ASN on both -> offline test fails; in the lab the session comes up as iBGP
+  (distance 200), OSPF wins, and only `test_bgp_route_wins_over_ospf` notices.
