@@ -1,9 +1,9 @@
 # Which FRR routing programs (daemons) start inside this router.
 # Day 1 only needs zebra, the program that owns interfaces and IP addresses.
-# Later days switch on ospfd (Day 4) and bgpd (Day 5).
+# Day 4 switched on ospfd (OSPF). Day 5 switches on bgpd (BGP).
 zebra=yes
 bgpd=no
-ospfd=no
+ospfd=yes
 ospf6d=no
 ripd=no
 ripngd=no
