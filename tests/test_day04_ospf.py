@@ -4,6 +4,7 @@ Three checks, all built from network.yml:
     1. Each router sees the router at the other end of every cable as an OSPF neighbor,
        in state "Full" (= they've swapped their maps of the network).
     2. Each router has learned the other routers' loopbacks from OSPF.
+       (Since Day 5 it also learns them from BGP, and uses BGP's copy. See the Day 5 lesson.)
     3. Loopback-to-loopback ping works, e.g. from 1.1.1.1 to 2.2.2.2.
        Before Day 4 this failed: nobody had told r1 where 2.2.2.2 is.
 """
@@ -71,14 +72,17 @@ def test_ospf_neighbor_is_full(router, source, neighbor_id):
 @pytest.mark.lab
 @pytest.mark.parametrize("source, target_ip", loopback_cases())
 def test_route_to_loopback_comes_from_ospf(router, source, target_ip):
-    def protocol():
+    # Since Day 5, BGP knows this route too, and BGP's copy is the one in use.
+    # So we check that OSPF *has* a route, not that OSPF's route is the one picked.
+    def protocols():
         routes = router(source).vtysh_json(f"show ip route {target_ip}/32 json")
-        entries = routes.get(f"{target_ip}/32", [])
-        return entries[0]["protocol"] if entries else None   # e.g. "ospf"
+        return [entry["protocol"] for entry in routes.get(f"{target_ip}/32", [])]  # e.g. ["ospf", "bgp"]
 
-    wait_for(lambda: protocol() == "ospf")
-    assert protocol() == "ospf", (
-        f"{source} has no OSPF route to {target_ip}/32 (found: {protocol() or 'no route at all'})"
+    wait_for(lambda: "ospf" in protocols())
+    found = protocols()
+    assert "ospf" in found, (
+        f"{source} has no OSPF route to {target_ip}/32 "
+        f"(found: {', '.join(found) if found else 'no route at all'})"
     )
 
 

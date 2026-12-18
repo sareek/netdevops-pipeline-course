@@ -68,3 +68,15 @@ Terms are added as each day introduces them.
 | **OSPF area** | A group of routers that share one map. Both ends of a cable must be in the same area. | Area `0` |
 | **Point-to-point** | An OSPF setting for a cable with exactly 2 routers, so they become Full faster. | `ip ospf network point-to-point` |
 | **JSON** | A text format programs read easily, with labels and values. FRR prints any `show` command as JSON when you add `json`. | `show ip ospf neighbor json` |
+| **BGP** | Border Gateway Protocol: the routing protocol between different networks, used all over the internet. Marked `B` in the routing table. | Day 5 |
+| **AS (Autonomous System)** | One network run by one organization, like a company or an internet provider. | r1 plays AS 65001. |
+| **ASN** | AS number: the number that names an AS. 64512 to 65534 are private, like `10.x.x.x` addresses. | `asn: 65001` in `network.yml` |
+| **eBGP** | BGP between two different ASes. | r1 (65001) and r2 (65002) |
+| **iBGP** | BGP between two routers in the same AS. Its routes have distance 200. | Same ASN on both ends |
+| **BGP neighbor (peer)** | The router at the other end of a BGP session, set by its IP and its ASN. | `neighbor 10.0.12.2 remote-as 65002` |
+| **Established** | The BGP session state that means it's up and swapping routes. | `show bgp summary` shows a number in `State/PfxRcd` |
+| **Announce (advertise)** | Tell your neighbors "I have this address range". | `network 1.1.1.1/32` |
+| **Prefix** | An address range with its length. | `2.2.2.2/32`, `10.0.12.0/24` |
+| **AS path** | The list of ASes a BGP route passed through. Shorter is preferred. | `65002` |
+| **Administrative distance** | How much a router trusts each source of routes. Lower wins. Connected 0, eBGP 20, OSPF 110, iBGP 200. | `[20/0]` beats `[110/10]` |
+| **Policy** | Rules that say which routes to accept from, or send to, a neighbor. FRR wants one for every eBGP neighbor unless you switch that off. | `no bgp ebgp-requires-policy` |

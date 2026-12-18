@@ -7,7 +7,7 @@ name: CI
 on:
   pull_request:          # every time a pull request is opened or gets a new commit
   push:
-    branches: [main, ci-check-day01]
+    branches: [main, ci-check-day01]     # and every time something lands on main
   workflow_dispatch:     # plus a "Run workflow" button on the Actions tab
 
 permissions:
