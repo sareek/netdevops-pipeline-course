@@ -15,7 +15,7 @@ LAB_NAME = "netlab"
 
 
 class Router:
-    """A tiny helper that runs commands inside one lab router."""
+    """A tiny helper that runs commands inside one lab box (a router, and since Day 6 a switch or host)."""
 
     def __init__(self, name):
         self.name = name
@@ -48,4 +48,10 @@ class Router:
 @pytest.fixture
 def router():
     """Give a test a way to talk to any router: router("r1").run("ping", ...)."""
+    return Router
+
+
+@pytest.fixture
+def node():
+    """Same helper for any box in the lab, not only routers: node("h10").run("ping", ...)."""
     return Router
