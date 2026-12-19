@@ -26,7 +26,36 @@ routers:
         ip: 10.0.12.2/24
         description: link to r1
 
-# Which ports are cabled together. Must match the links in lab/topology.clab.yml.
+# Day 6: VLANs. A VLAN splits one switch into separate groups, as if they were separate switches.
+# Each VLAN has a number, a name, and its gateway: r1's address in that VLAN, the hosts' way out.
+vlans:
+  10:
+    name: users
+    gateway: 10.0.10.1/24
+  20:
+    name: servers
+    gateway: 10.0.20.1/24
+
+# Day 6: hosts are plain computers. A host only has an address; which VLAN it's in
+# depends on the switch port it's plugged into (see "switches").
+hosts:
+  h10:
+    ip: 10.0.10.10/24
+  h20:
+    ip: 10.0.20.10/24
+
+# Day 6: the switch and what's plugged into each of its ports.
+#   access: <VLAN>    the port belongs to one VLAN (for a host)
+#   trunk: [VLANs]    the port carries several VLANs, each frame tagged with its VLAN number (for r1)
+# r1 gets one "sub-interface" per trunk VLAN, e.g. eth2.10, with that VLAN's gateway address.
+switches:
+  sw1:
+    eth1: {to: "r1:eth2", trunk: [10, 20]}
+    eth2: {to: "h10:eth1", access: 10}
+    eth3: {to: "h20:eth1", access: 20}
+
+# Which router ports are cabled together. Must match the links in lab/topology.clab.yml
+# (together with the switch cables above).
 # BGP also reads this list: each router talks BGP with the router at the other end of its cables.
 links:
   - [r1:eth1, r2:eth1]

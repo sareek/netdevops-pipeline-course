@@ -3,7 +3,7 @@
 [![CI](https://github.com/sareek/netdevops-pipeline-course/actions/workflows/ci.yml/badge.svg)](https://github.com/sareek/netdevops-pipeline-course/actions/workflows/ci.yml)
 
 A free, hands-on course that builds a small **network automation pipeline** one day at a time.
-You start with two practice routers and end with a GitHub repo that **automatically tests every
+You start with two practice routers, add a switch, computers and VLANs, and end with a GitHub repo that **automatically tests every
 network change and blocks the bad ones**, the way network teams at large companies work.
 
 No experience needed. Every term is explained the first time it shows up, and the
@@ -50,8 +50,8 @@ This course builds the fix, step by step:
 | 3 | GitHub runs the tests on every proposed change (CI) | [Day 3](docs/lessons/day-03.md) |
 | 4 | OSPF routing between the routers, with tests | [Day 4](docs/lessons/day-04.md) |
 | 5 | BGP between the routers, with tests | [Day 5](docs/lessons/day-05.md) |
-| 6 | VLANs, with tests | coming next |
-| 7 | Network diagram and a finished guide | coming soon |
+| 6 | A switch, two hosts and VLANs, with tests | [Day 6](docs/lessons/day-06.md) |
+| 7 | Network diagram and a finished guide | coming next |
 | 8 | Demo: a bad change gets blocked automatically | coming soon |
 
 ---
@@ -68,9 +68,9 @@ hand: those files are generated from the plan.
 ```bash
 make render  # write the router configs from network.yml
 make check   # fast checks of the plan, no routers needed (about 1 second)
-make up      # render, then start the 2 practice routers (about 20 seconds)
-make test    # run every test: plan checks, pings, OSPF and BGP checks on the routers
-make down    # stop and delete the routers when you're done
+make up      # render, then start the lab: 2 routers, a switch and 2 hosts (about 20 seconds)
+make test    # run every test: plan checks, pings, OSPF, BGP and VLAN checks
+make down    # stop and delete the lab when you're done
 ```
 
 A good `make test` run ends like this:
@@ -84,13 +84,16 @@ tests/test_day04_ospf.py::test_ospf_neighbor_is_full[r1-2.2.2.2] PASSED
 ...
 tests/test_day05_bgp.py::test_bgp_session_is_established[r1-10.0.12.2-r2] PASSED
 ...
-============================= 25 passed in 10.25s ==============================
+tests/test_day06_vlans.py::test_host_reaches_its_gateway[h10] PASSED
+...
+============================= 41 passed in 24.23s ==============================
 ```
 
 `PASSED` means that check is fine. A `FAILED` line tells you what's wrong, for example
 "r1 cannot reach 10.0.12.2", "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet" or
 "r1 has no Full OSPF neighbor 2.2.2.2" or
-"r1 and r2 both use ASN 65001".
+"r1 and r2 both use ASN 65001" or
+"h20 (10.0.20.10/24) is plugged into a VLAN 10 port, but VLAN 10 is 10.0.10.0/24".
 
 ### Propose a change (the pull request way)
 
@@ -136,13 +139,15 @@ shows whether `main` itself is green right now.
 ## What's in the repo
 
 ```text
-network.yml               THE PLAN: every router's addresses, OSPF area, BGP number and the links. Edit this one.
+network.yml               THE PLAN: routers (addresses, OSPF, BGP), VLANs, hosts, the switch and the links. Edit this one.
 templates/frr.conf.j2     router config with blanks, filled in from the plan
-scripts/render.py         fills the template and writes lab/configs/<router>/frr.conf
-lab/topology.clab.yml     the practice network: which routers exist and how they're cabled
+templates/*-setup.sh.j2   Linux setup for the switch, hosts and VLAN ports (Day 6)
+scripts/render.py         fills the templates and writes lab/configs/<box>/frr.conf and setup.sh
+lab/topology.clab.yml     the practice network: which boxes exist and how they're cabled
 lab/configs/r1/frr.conf   router r1's settings (generated from the plan)
 lab/configs/r2/frr.conf   router r2's settings (generated from the plan)
 lab/configs/*/daemons     which routing programs start inside each router
+lab/configs/*/setup.sh    Linux commands each box runs at start (generated from the plan)
 tests/                    the automatic checks (Python + pytest)
 pytest.ini                pytest settings (the "lab" label for tests that need routers)
 docs/setup.md             install guide, from zero
