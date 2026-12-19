@@ -52,7 +52,7 @@ switches:
   sw1:
     eth1: {to: "r1:eth2", trunk: [10, 20]}
     eth2: {to: "h10:eth1", access: 10}
-    eth3: {to: "h20:eth1", access: 20}
+    eth3: {to: "h20:eth1", access: 10}
 
 # Which router ports are cabled together. Must match the links in lab/topology.clab.yml
 # (together with the switch cables above).
