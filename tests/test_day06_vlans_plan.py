@@ -71,7 +71,7 @@ def test_every_host_ip_is_inside_its_vlans_subnet():
         gateway = ipaddress.ip_interface(VLANS[vlan]["gateway"])
         assert ip.network == gateway.network, (
             f"{host} ({ip}) is plugged into a VLAN {vlan} port, but VLAN {vlan} is {gateway.network}: "
-            f"{host} couldn't even reach its gateway {gateway.ip}"
+            f"wrong port, or wrong address, so {host} couldn't talk to anything in that VLAN"
         )
         assert ip.ip != gateway.ip, f"{host} has the same address as its gateway, {ip.ip}"
 
