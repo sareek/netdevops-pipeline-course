@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from render import CONFIG_DIR, ROOT, load_plan, render_all
+from render import CONFIG_DIR, ROOT, load_plan, render_all, switch_cables
 
 PLAN = load_plan()
 
@@ -51,7 +51,8 @@ def test_links_match_the_lab_topology():
     # network.yml and lab/topology.clab.yml must describe the same cables.
     topology = yaml.safe_load((ROOT / "lab" / "topology.clab.yml").read_text())
     lab_links = {frozenset(link["endpoints"]) for link in topology["topology"]["links"]}
-    plan_links = {frozenset(link) for link in PLAN["links"]}
+    # Since Day 6 the switch cables count too: they're listed under "switches" in the plan.
+    plan_links = {frozenset(link) for link in PLAN["links"] + switch_cables(PLAN)}
     assert plan_links == lab_links
 
 

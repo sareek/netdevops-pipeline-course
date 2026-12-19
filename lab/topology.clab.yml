@@ -1,7 +1,11 @@
-# Containerlab topology: which routers exist and how they are cabled.
-# Think of it as the rack diagram for a tiny 2-router lab.
+# Containerlab topology: which boxes exist and how they are cabled.
+# Think of it as the rack diagram for a tiny lab.
 #
 #   r1 (eth1) 10.0.12.1/24  ------------  10.0.12.2/24 (eth1) r2
+#   (eth2) trunk: VLAN 10 + 20
+#     |
+#   (eth1) sw1 (eth2) ---- (eth1) h10  10.0.10.10/24, VLAN 10
+#              (eth3) ---- (eth1) h20  10.0.20.10/24, VLAN 20
 #
 name: netlab
 
@@ -18,12 +22,41 @@ topology:
         - configs/r1/daemons:/etc/frr/daemons
         - configs/r1/frr.conf:/etc/frr/frr.conf
         - configs/vtysh.conf:/etc/frr/vtysh.conf
+        - configs/r1/setup.sh:/setup.sh      # Day 6: makes the VLAN ports eth2.10 and eth2.20
+      exec:
+        - sh /setup.sh
     r2:
       binds:
         - configs/r2/daemons:/etc/frr/daemons
         - configs/r2/frr.conf:/etc/frr/frr.conf
         - configs/vtysh.conf:/etc/frr/vtysh.conf
 
+    # Day 6: the switch and two hosts. Same image as the routers (it has the Linux network
+    # tools we need), but "cmd: sleep infinity" means no router programs start: each one is
+    # just a small Linux box. "exec" runs its generated setup.sh once the cables are in.
+    sw1:
+      cmd: sleep infinity
+      binds:
+        - configs/sw1/setup.sh:/setup.sh
+      exec:
+        - sh /setup.sh
+    h10:
+      cmd: sleep infinity
+      binds:
+        - configs/h10/setup.sh:/setup.sh
+      exec:
+        - sh /setup.sh
+    h20:
+      cmd: sleep infinity
+      binds:
+        - configs/h20/setup.sh:/setup.sh
+      exec:
+        - sh /setup.sh
+
   links:
     # One virtual cable: r1 port eth1 <-> r2 port eth1
     - endpoints: ["r1:eth1", "r2:eth1"]
+    # Day 6: the switch cables (they match "switches" in network.yml)
+    - endpoints: ["sw1:eth1", "r1:eth2"]
+    - endpoints: ["sw1:eth2", "h10:eth1"]
+    - endpoints: ["sw1:eth3", "h20:eth1"]

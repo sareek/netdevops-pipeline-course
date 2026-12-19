@@ -14,6 +14,12 @@ interface {{ ifname }}
 {% endif %}
 !
 {% endfor %}
+{% for g in vlan_gateways %}
+interface {{ g.port }}
+ description gateway for VLAN {{ g.vlan }} ({{ g.name }})
+ ip address {{ g.ip }}
+!
+{% endfor %}
 interface lo
  ip address {{ router.loopback }}
 {% if router.ospf_area is defined %}
@@ -38,6 +44,9 @@ router bgp {{ router.bgp.asn }}
  !
  address-family ipv4 unicast
   network {{ router.loopback }}
+{% for g in vlan_gateways %}
+  network {{ g.subnet }}
+{% endfor %}
  exit-address-family
 !
 {% endif %}
