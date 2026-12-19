@@ -7,8 +7,10 @@
 
 routers:
   r1:
-    loopback: 1.1.1.1/32          # the router's "name tag" address (also its OSPF router ID)
+    loopback: 1.1.1.1/32          # the router's "name tag" address (also its OSPF and BGP router ID)
     ospf_area: 0                  # run OSPF on every port of this router, in area 0 (Day 4)
+    bgp:
+      asn: 65001                  # this router's network number for BGP (Day 5)
     interfaces:
       eth1:
         ip: 10.0.12.1/24
@@ -17,11 +19,14 @@ routers:
   r2:
     loopback: 2.2.2.2/32
     ospf_area: 0
+    bgp:
+      asn: 65002                  # a different number: r2 plays a separate network
     interfaces:
       eth1:
         ip: 10.0.12.2/24
         description: link to r1
 
 # Which ports are cabled together. Must match the links in lab/topology.clab.yml.
+# BGP also reads this list: each router talks BGP with the router at the other end of its cables.
 links:
   - [r1:eth1, r2:eth1]

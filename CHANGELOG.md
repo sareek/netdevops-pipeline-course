@@ -3,6 +3,19 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-05] - 2026-12-18
+
+### Added
+
+- BGP on r1 (AS 65001) and r2 (AS 65002): `bgp: {asn: ...}` in `network.yml`; `bgp_neighbors()` in `scripts/render.py` finds each router's neighbor from the cables; the template adds `router bgp` with the loopback as router ID, one `neighbor` per cable, and the loopback announced; `bgpd` turned on in both `daemons` files.
+- 4 offline tests (private ASNs, both ends of a cable run BGP with different ASNs, a /32 loopback to announce) and 6 lab tests (session Established, loopback received over BGP, eBGP route picked over OSPF). 25 tests in total.
+- Day 5 lesson and new glossary terms (BGP, AS, ASN, eBGP, iBGP, neighbor, Established, prefix, AS path, administrative distance, policy).
+
+### Changed
+
+- r1 and r2 now reach each other's loopbacks over the BGP route (distance 20); OSPF's route (110) stays as a backup.
+- `test_route_to_loopback_comes_from_ospf` (Day 4) checks that OSPF has a route, not that OSPF's route is the one in use.
+
 ## [day-04] - 2026-12-17
 
 ### Added

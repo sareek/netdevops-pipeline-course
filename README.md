@@ -49,8 +49,8 @@ This course builds the fix, step by step:
 | 2 | A "plan" file (YAML) that sets the routers' IP addresses, turned into router configs automatically | [Day 2](docs/lessons/day-02.md) |
 | 3 | GitHub runs the tests on every proposed change (CI) | [Day 3](docs/lessons/day-03.md) |
 | 4 | OSPF routing between the routers, with tests | [Day 4](docs/lessons/day-04.md) |
-| 5 | BGP between the routers, with tests | coming next |
-| 6 | VLANs, with tests | coming soon |
+| 5 | BGP between the routers, with tests | [Day 5](docs/lessons/day-05.md) |
+| 6 | VLANs, with tests | coming next |
 | 7 | Network diagram and a finished guide | coming soon |
 | 8 | Demo: a bad change gets blocked automatically | coming soon |
 
@@ -69,7 +69,7 @@ hand: those files are generated from the plan.
 make render  # write the router configs from network.yml
 make check   # fast checks of the plan, no routers needed (about 1 second)
 make up      # render, then start the 2 practice routers (about 20 seconds)
-make test    # run every test: plan checks, pings and OSPF checks on the routers
+make test    # run every test: plan checks, pings, OSPF and BGP checks on the routers
 make down    # stop and delete the routers when you're done
 ```
 
@@ -82,12 +82,15 @@ tests/test_day02_plan.py::test_every_ip_is_valid PASSED
 ...
 tests/test_day04_ospf.py::test_ospf_neighbor_is_full[r1-2.2.2.2] PASSED
 ...
-============================== 15 passed in 9.64s ===============================
+tests/test_day05_bgp.py::test_bgp_session_is_established[r1-10.0.12.2-r2] PASSED
+...
+============================= 25 passed in 10.25s ==============================
 ```
 
 `PASSED` means that check is fine. A `FAILED` line tells you what's wrong, for example
 "r1 cannot reach 10.0.12.2", "r2:eth1 is in 10.0.13.0/24 ... they must share one subnet" or
-"r1 has no Full OSPF neighbor 2.2.2.2".
+"r1 has no Full OSPF neighbor 2.2.2.2" or
+"r1 and r2 both use ASN 65001".
 
 ### Propose a change (the pull request way)
 
@@ -133,7 +136,7 @@ shows whether `main` itself is green right now.
 ## What's in the repo
 
 ```text
-network.yml               THE PLAN: every router's addresses and the links. Edit this one.
+network.yml               THE PLAN: every router's addresses, OSPF area, BGP number and the links. Edit this one.
 templates/frr.conf.j2     router config with blanks, filled in from the plan
 scripts/render.py         fills the template and writes lab/configs/<router>/frr.conf
 lab/topology.clab.yml     the practice network: which routers exist and how they're cabled
