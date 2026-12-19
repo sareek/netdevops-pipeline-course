@@ -3,6 +3,20 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-06] - 2026-12-19
+
+### Added
+
+- Switch `sw1` (a VLAN-aware Linux bridge) and hosts `h10` and `h20` in the lab, using the same image with the router programs off.
+- `network.yml`: `vlans` (10 users, 20 servers, with gateways), `hosts` (addresses) and `switches` (access and trunk ports).
+- `render.py` works out r1's VLAN sub-interfaces (`eth2.10`, `eth2.20`) from the trunk and each host's VLAN from its switch port, and writes a `setup.sh` per box from 3 new templates. r1 announces both VLAN subnets in BGP.
+- 8 offline tests (VLAN numbers, separate subnets, known VLANs on ports, hosts on access ports with matching addresses, setup files) and 8 lab tests (gateway, between VLANs through r1, r2 learns and reaches the VLANs). 41 tests in total.
+- Day 6 lesson and new glossary terms (switch, host, MAC, VLAN, access port, trunk, 802.1Q, sub-interface, gateway, router on a stick, traceroute, TTL, bridge and more).
+
+### Changed
+
+- Day 2's topology check includes the switch cables. `make check` (which runs `render.py --check`) now covers the `setup.sh` files too.
+
 ## [day-05] - 2026-12-18
 
 ### Added

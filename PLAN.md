@@ -10,9 +10,9 @@ This file is the build log. Anyone (or any future session) continuing the course
 | 2 | Plan file (`network.yml`) + Jinja2 templates render `frr.conf` | Done 2026-12-15 (PR #4) | branch `day-02` |
 | 3 | GitHub Actions: deploy lab + run tests on every pull request | Done 2026-12-16 (PR #5) | branch `day-03` |
 | 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Done 2026-12-17 (PR #6) | branch `day-04` |
-| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Done 2026-12-18 (PR open) | branch `day-05` |
-| 6 | VLANs (add a switch/host side), tests | Next | |
-| 7 | README diagram, finished guide | | |
+| 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Done 2026-12-18 (PR #7) | branch `day-05` |
+| 6 | VLANs (switch sw1, hosts h10/h20, r1 router on a stick), tests | Done 2026-12-19 (PR open) | branch `day-06` |
+| 7 | README diagram, finished guide | Next | |
 | 8 | Demo PR with a bad change that CI blocks | | |
 
 ## How each day is built (conventions)
@@ -32,22 +32,24 @@ This file is the build log. Anyone (or any future session) continuing the course
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
 - Run the lab and the tests before merging. Router image pinned: `frrouting/frr:v8.4.1` (Docker Hub).
 
-## Day 6 details (next)
+## Day 7 details (next)
 
-- Goal: a switch with hosts, split into VLANs, and r1 routes between them ("router on a stick").
-- Lab: add a Linux bridge node `sw1` (VLAN-aware bridge, `vlan_filtering 1`) and two hosts `h10`, `h20`
-  (`alpine` or `network-multitool` image, pinned), cabled to `sw1`. r1 gets a new port `eth2` to `sw1` as a
-  trunk, with sub-interfaces `eth2.10` and `eth2.20` (VLAN 10 and 20, gateway addresses).
-  Check first that FRR's container can carry sub-interfaces in Containerlab (create them with `ip link` in
-  the topology's `exec`, FRR only adds the addresses).
-- Plan: a `vlans:` section (id, name, subnet, gateway on r1) and host ports (`access` VLAN). Render the
-  switch's and hosts' setup from the plan too, so the plan stays the single source of truth.
-- Offline tests: VLAN ids 1 to 4094 and unique, each host's IP is inside its VLAN's subnet, gateway inside
-  the subnet, no two VLANs share a subnet.
-- Lab tests: each host pings its gateway; h10 reaches h20 only through r1 (traceroute shows the gateway hop);
-  r2 reaches each VLAN subnet (r1 announces the VLAN subnets in BGP, so the Day 5 work is reused).
-- Exercise: put h20 in VLAN 10 by mistake (wrong subnet), watch `check` fail.
-- Keep CI time under about 2 minutes. Merging: ask Sarik first; both CI jobs green.
+- README: a diagram of the whole lab drawn from text (Mermaid, which GitHub draws by itself), next to the ASCII one.
+  Show r1, r2, sw1, h10, h20, the cables and port names, addresses, AS numbers and VLANs.
+- A "Start to end" guide: from a fresh clone to `make test` green, then a change through a pull request.
+- Tidy-up for first-time readers: README order (what, why, quick start, course map), a short "What you'll
+  learn" list, consistent day headers, and check every lesson's commands still match the current files.
+- Optional offline test: every lesson linked from the README course map exists (catches broken links).
+- No network changes, so the test count stays 41. Merging: ask Sarik first; both CI jobs green.
+
+## Day 6 notes (done)
+
+- The switch and hosts use `frrouting/frr:v8.4.1` with `cmd: sleep infinity` (no router programs), so no new image.
+- Linux does the VLAN work: generated `setup.sh` per box, run by Containerlab `exec`. FRR adds addresses to
+  `eth2.10`/`eth2.20` when they appear.
+- Claude's sandbox kernel has no VLAN or bridge VLAN support, so Day 6 lab checks ran only on GitHub
+  (scratch branch `ci-check-day01`): good plan 41 passed; h20 on a VLAN 10 port -> `check` fails; with the lab
+  forced to run, h20's setup.sh fails (gateway outside its subnet) and 3 tests fail.
 
 ## Day 5 notes (done)
 
