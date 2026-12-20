@@ -95,3 +95,13 @@ Terms are added as each day introduces them.
 | **traceroute** | A command that lists each router on the way to an address. | `traceroute -n 10.0.20.10` |
 | **TTL** | Time to live: a counter in every packet that each router lowers by 1. | `ttl=63` = one router on the way |
 | **Bridge** | Linux's built-in switch. With `vlan_filtering 1` it respects VLANs. | `br0` in `sw1` |
+| **Markdown** | The simple text format of `.md` files. GitHub shows it formatted. | `# Title`, `**bold**` |
+| **README** | The file GitHub shows on a repo's front page. | `README.md` |
+| **Mermaid** | A way to draw diagrams from text. GitHub draws `mermaid` code blocks as pictures. | The lab diagram in the README (Day 7) |
+| **Diagram as code** | A diagram written as text, so it's kept in Git and can be checked by tests. | |
+| **Docs as code** | Docs kept in the repo, changed through pull requests, and checked by tests. | `tests/test_day07_docs.py` |
+| **Relative link** | A link to another file in the repo instead of a web address. | `[setup](docs/setup.md)` |
+| **Broken link** | A link to a file or page that doesn't exist. | |
+| **Regular expression (regex)** | A pattern for finding text. | `\d+` finds numbers |
+| **Snapshot branch** | A branch kept as a record of the repo at one moment. | `day-04` |
+| **Fork** | Your own copy of someone else's GitHub repo. | |

@@ -3,6 +3,20 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-07] - 2026-12-20
+
+### Added
+
+- README: "What you'll learn", a Mermaid diagram of the whole lab (with a text version), and a quick start.
+- `docs/guide.md`: start to end on one page, from a fresh clone to a change merged through a pull request.
+- 4 offline docs tests: links to files work, every lesson is in the course map, every lesson has the standard parts, and the diagram shows every box, address, AS and VLAN in the plan. 45 tests in total.
+- Day 7 lesson and new glossary terms (Markdown, README, Mermaid, diagram as code, docs as code, relative and broken links, regex, snapshot branch, fork).
+
+### Changed
+
+- Lessons 1 to 6 start with `git switch day-NN`, so their output matches the repo as it was that day.
+- README reordered for first-time readers.
+
 ## [day-06] - 2026-12-19
 
 ### Added
