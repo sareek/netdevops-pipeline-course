@@ -95,8 +95,8 @@ Run these in the course folder, with `(.venv)` in your prompt.
 ### 1. Get today's code and the 2 new Python packages
 
 ```bash
-git switch main
-git pull                          # download Day 2 from GitHub
+git fetch                         # get the latest from GitHub
+git switch day-02                 # the repo exactly as it was at the end of Day 2
 pip install -r requirements.txt   # installs PyYAML and Jinja2
 ```
 

@@ -110,8 +110,8 @@ the same for every router. It isn't generated from the plan yet, so both copies 
 ### 1. Get today's code and start the lab
 
 ```bash
-git switch main
-git pull
+git fetch                         # get the latest from GitHub
+git switch day-04                 # the repo exactly as it was at the end of Day 4
 make up
 ```
 
