@@ -116,8 +116,8 @@ action in the break-it part.
 ### 1. Get today's code and start the lab
 
 ```bash
-git switch main
-git pull
+git fetch                         # get the latest from GitHub
+git switch day-05                 # the repo exactly as it was at the end of Day 5
 make up
 ```
 

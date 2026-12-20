@@ -147,8 +147,8 @@ from starting, so each one is just a Linux box. One image means nothing new to d
 ### 1. Get today's code and start the lab
 
 ```bash
-git switch main
-git pull
+git fetch                         # get the latest from GitHub
+git switch day-06                 # the repo exactly as it was at the end of Day 6
 make up
 ```
 
