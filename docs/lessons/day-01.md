@@ -65,6 +65,7 @@ Run these in the course folder (with `(.venv)` showing in your prompt).
 ### 1. Start the lab
 
 ```bash
+git switch day-01   # the repo exactly as it was at the end of Day 1
 make up
 ```
 

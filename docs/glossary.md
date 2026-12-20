@@ -80,3 +80,28 @@ Terms are added as each day introduces them.
 | **AS path** | The list of ASes a BGP route passed through. Shorter is preferred. | `65002` |
 | **Administrative distance** | How much a router trusts each source of routes. Lower wins. Connected 0, eBGP 20, OSPF 110, iBGP 200. | `[20/0]` beats `[110/10]` |
 | **Policy** | Rules that say which routes to accept from, or send to, a neighbor. FRR wants one for every eBGP neighbor unless you switch that off. | `no bgp ebgp-requires-policy` |
+| **Switch** | A box that connects devices inside one network, using MAC addresses. Routers connect different networks. | `sw1` (Day 6) |
+| **Host** | Any computer at the edge of the network: a laptop, server or printer. | `h10`, `h20` |
+| **MAC address** | The hardware address of a network port. Switches work with these. | `aa:c1:ab:4c:76:58` |
+| **Frame** | One message on a cable, with source and destination MAC addresses. | |
+| **Broadcast** | A frame sent to everyone in the network. | "Who has 10.0.10.1?" |
+| **VLAN** | Virtual LAN: a separate group inside a switch, numbered 1 to 4094. Different VLANs can't talk directly. | VLAN 10 "users" |
+| **Access port** | A switch port in one VLAN, for a host. No tags. | `access: 10` |
+| **Trunk** | A switch port that carries several VLANs on one cable, each frame tagged with its VLAN number. | `trunk: [10, 20]` |
+| **802.1Q (dot1q)** | The standard for VLAN tags. | `vlan protocol 802.1Q id 10` |
+| **Sub-interface** | A virtual port on top of a real one, for one VLAN. | `eth2.10` |
+| **Gateway (default gateway)** | The router address a host sends everything to that isn't in its own subnet. | `default via 10.0.10.1` |
+| **Router on a stick** | One router port (a trunk) with a sub-interface per VLAN, routing between the VLANs. | r1's `eth2` |
+| **traceroute** | A command that lists each router on the way to an address. | `traceroute -n 10.0.20.10` |
+| **TTL** | Time to live: a counter in every packet that each router lowers by 1. | `ttl=63` = one router on the way |
+| **Bridge** | Linux's built-in switch. With `vlan_filtering 1` it respects VLANs. | `br0` in `sw1` |
+| **Markdown** | The simple text format of `.md` files. GitHub shows it formatted. | `# Title`, `**bold**` |
+| **README** | The file GitHub shows on a repo's front page. | `README.md` |
+| **Mermaid** | A way to draw diagrams from text. GitHub draws `mermaid` code blocks as pictures. | The lab diagram in the README (Day 7) |
+| **Diagram as code** | A diagram written as text, so it's kept in Git and can be checked by tests. | |
+| **Docs as code** | Docs kept in the repo, changed through pull requests, and checked by tests. | `tests/test_day07_docs.py` |
+| **Relative link** | A link to another file in the repo instead of a web address. | `[setup](docs/setup.md)` |
+| **Broken link** | A link to a file or page that doesn't exist. | |
+| **Regular expression (regex)** | A pattern for finding text. | `\d+` finds numbers |
+| **Snapshot branch** | A branch kept as a record of the repo at one moment. | `day-04` |
+| **Fork** | Your own copy of someone else's GitHub repo. | |

@@ -42,7 +42,7 @@ hosts:
   h10:
     ip: 10.0.10.10/24
   h20:
-    ip: 10.0.20.10/24
+    ip: 10.0.20.20/24
 
 # Day 6: the switch and what's plugged into each of its ports.
 #   access: <VLAN>    the port belongs to one VLAN (for a host)
@@ -52,7 +52,7 @@ switches:
   sw1:
     eth1: {to: "r1:eth2", trunk: [10, 20]}
     eth2: {to: "h10:eth1", access: 10}
-    eth3: {to: "h20:eth1", access: 10}
+    eth3: {to: "h20:eth1", access: 20}
 
 # Which router ports are cabled together. Must match the links in lab/topology.clab.yml
 # (together with the switch cables above).

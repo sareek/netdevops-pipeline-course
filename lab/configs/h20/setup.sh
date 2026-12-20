@@ -3,8 +3,8 @@
 # Runs inside h20 when the lab starts (see "exec" in lab/topology.clab.yml).
 #
 # A host needs only two things: its own address, and its gateway (where to send
-# everything that isn't in its own subnet). h20 is plugged into a VLAN 10 port.
+# everything that isn't in its own subnet). h20 is plugged into a VLAN 20 port.
 set -e
 ip link set eth1 up
-ip addr add 10.0.20.10/24 dev eth1
-ip route replace default via 10.0.10.1
+ip addr add 10.0.20.20/24 dev eth1
+ip route replace default via 10.0.20.1

@@ -3,6 +3,34 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-07] - 2026-12-20
+
+### Added
+
+- README: "What you'll learn", a Mermaid diagram of the whole lab (with a text version), and a quick start.
+- `docs/guide.md`: start to end on one page, from a fresh clone to a change merged through a pull request.
+- 4 offline docs tests: links to files work, every lesson is in the course map, every lesson has the standard parts, and the diagram shows every box, address, AS and VLAN in the plan. 45 tests in total.
+- Day 7 lesson and new glossary terms (Markdown, README, Mermaid, diagram as code, docs as code, relative and broken links, regex, snapshot branch, fork).
+
+### Changed
+
+- Lessons 1 to 6 start with `git switch day-NN`, so their output matches the repo as it was that day.
+- README reordered for first-time readers.
+
+## [day-06] - 2026-12-19
+
+### Added
+
+- Switch `sw1` (a VLAN-aware Linux bridge) and hosts `h10` and `h20` in the lab, using the same image with the router programs off.
+- `network.yml`: `vlans` (10 users, 20 servers, with gateways), `hosts` (addresses) and `switches` (access and trunk ports).
+- `render.py` works out r1's VLAN sub-interfaces (`eth2.10`, `eth2.20`) from the trunk and each host's VLAN from its switch port, and writes a `setup.sh` per box from 3 new templates. r1 announces both VLAN subnets in BGP.
+- 8 offline tests (VLAN numbers, separate subnets, known VLANs on ports, hosts on access ports with matching addresses, setup files) and 8 lab tests (gateway, between VLANs through r1, r2 learns and reaches the VLANs). 41 tests in total.
+- Day 6 lesson and new glossary terms (switch, host, MAC, VLAN, access port, trunk, 802.1Q, sub-interface, gateway, router on a stick, traceroute, TTL, bridge and more).
+
+### Changed
+
+- Day 2's topology check includes the switch cables. `make check` (which runs `render.py --check`) now covers the `setup.sh` files too.
+
 ## [day-05] - 2026-12-18
 
 ### Added

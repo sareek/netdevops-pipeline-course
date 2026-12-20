@@ -165,8 +165,8 @@ The same commands as your setup guide and Day 1. Two new bits:
 ### 1. Get today's code
 
 ```bash
-git switch main
-git pull
+git fetch                         # get the latest from GitHub
+git switch day-03                 # the repo exactly as it was at the end of Day 3
 ```
 
 You'll see the new file `.github/workflows/ci.yml`. Nothing to install today.
