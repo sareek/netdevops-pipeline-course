@@ -52,6 +52,12 @@ topology:
         - configs/h20/setup.sh:/setup.sh
       exec:
         - sh /setup.sh
+    h11:
+      cmd: sleep infinity
+      binds:
+        - configs/h11/setup.sh:/setup.sh
+      exec:
+        - sh /setup.sh
 
   links:
     # One virtual cable: r1 port eth1 <-> r2 port eth1
@@ -60,3 +66,4 @@ topology:
     - endpoints: ["sw1:eth1", "r1:eth2"]
     - endpoints: ["sw1:eth2", "h10:eth1"]
     - endpoints: ["sw1:eth3", "h20:eth1"]
+    - endpoints: ["sw1:eth4", "h11:eth1"]
