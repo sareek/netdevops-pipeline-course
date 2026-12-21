@@ -3,6 +3,15 @@
 What changed on each day of the course, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [day-08] - 2026-12-21
+
+### Added
+
+- Two demo pull requests, aimed at the `day-08` branch so they never touch `main`: Demo 1 (a host typo caught by the plan check, then fixed forward to green, 49 tests with the extra host) and Demo 2 (turning FRR's eBGP safety net on, which passes every plan check but fails the BGP and VLAN tests on the routers; left red on purpose).
+- `bgp_hint()` test helper: BGP failures now name the likely cause when a session is up but FRR discards routes for lack of a policy.
+- README "Course complete" section with links to both demos.
+- Day 8 lesson (reading a red X, fixing forward, branch protection, what to build next) and new glossary terms.
+
 ## [day-07] - 2026-12-20
 
 ### Added

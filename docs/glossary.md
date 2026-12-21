@@ -105,3 +105,12 @@ Terms are added as each day introduces them.
 | **Regular expression (regex)** | A pattern for finding text. | `\d+` finds numbers |
 | **Snapshot branch** | A branch kept as a record of the repo at one moment. | `day-04` |
 | **Fork** | Your own copy of someone else's GitHub repo. | |
+| **Red X / green check** | GitHub's mark on a commit or pull request: a check failed, or every check passed. | Demo 2 is a red X (Day 8) |
+| **Failure message** | The text after `AssertionError:` in a failing test. Good ones say what's wrong, where, and the likely cause. | |
+| **Root cause** | The real reason something failed, not just the first thing you notice. | "No BGP policy", not "r2 can't reach h10" |
+| **Fix forward** | Fix a mistake with a new commit on the same branch. CI tests the new commit by itself. | Demo 1's second commit |
+| **Hardening** | Changes that make a system safer. Still needs testing. | Turning FRR's eBGP safety net back on |
+| **Route policy (route-map)** | Rules for which routes a router accepts from, or sends to, a neighbor. | `route-map ALLOW-ALL permit 10` |
+| **Branch protection** | Repo settings that put rules on a branch, like "merge only through a pull request with green checks". | Settings, Branches |
+| **Required status check** | A check that must pass before GitHub allows a merge. | `Start the routers and test them` |
+| **Base branch** | The branch a pull request wants to merge into. | The demos aim at `day-08` |
