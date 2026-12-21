@@ -26,3 +26,9 @@ ip link set eth3 master br0
 bridge vlan del dev eth3 vid 1   # take the port out of the default VLAN 1
 bridge vlan add dev eth3 vid 20 pvid untagged   # access port: VLAN 20, no tags
 ip link set eth3 up
+
+# eth4 -> h11:eth1
+ip link set eth4 master br0
+bridge vlan del dev eth4 vid 1   # take the port out of the default VLAN 1
+bridge vlan add dev eth4 vid 10 pvid untagged   # access port: VLAN 10, no tags
+ip link set eth4 up

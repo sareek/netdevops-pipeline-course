@@ -30,11 +30,13 @@ flowchart TB
     sw1["sw1 (switch)"]
     h10["h10 (host)<br/>10.0.10.10<br/>VLAN 10 users"]
     h20["h20 (host)<br/>10.0.20.10<br/>VLAN 20 servers"]
+    h11["h11 (host)<br/>10.0.10.11<br/>VLAN 10 users"]
 
     r1 ---|"eth1 10.0.12.1 to eth1 10.0.12.2<br/>OSPF area 0 and eBGP"| r2
     r1 ---|"eth2 trunk: VLAN 10 and 20<br/>gateways 10.0.10.1 and 10.0.20.1"| sw1
     sw1 ---|"eth2, access VLAN 10"| h10
     sw1 ---|"eth3, access VLAN 20"| h20
+    sw1 ---|"eth4, access VLAN 10"| h11
 ```
 
 The same lab as text, for a terminal:
