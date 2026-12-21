@@ -34,9 +34,6 @@ router ospf
 {% if router.bgp is defined %}
 router bgp {{ router.bgp.asn }}
  bgp router-id {{ router.loopback.split("/")[0] }}
- {# FRR won't swap routes with another network (eBGP) until you add a filter, as a safety net.
-    Our lab has no filters yet, so we switch that safety net off. See the Day 5 lesson. #}
- no bgp ebgp-requires-policy
 {% for neighbor in bgp_neighbors %}
  neighbor {{ neighbor.ip }} remote-as {{ neighbor.asn }}
  neighbor {{ neighbor.ip }} description {{ neighbor.name }}
