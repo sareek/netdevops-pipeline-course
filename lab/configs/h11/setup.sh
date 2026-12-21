@@ -6,5 +6,5 @@
 # everything that isn't in its own subnet). h11 is plugged into a VLAN 10 port.
 set -e
 ip link set eth1 up
-ip addr add 10.0.20.11/24 dev eth1
+ip addr add 10.0.10.11/24 dev eth1
 ip route replace default via 10.0.10.1
