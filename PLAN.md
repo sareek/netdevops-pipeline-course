@@ -12,8 +12,8 @@ This file is the build log. Anyone (or any future session) continuing the course
 | 4 | OSPF between r1 and r2 (loopbacks reachable), tests for neighbor state and routes | Done 2026-12-17 (PR #6) | branch `day-04` |
 | 5 | BGP (eBGP r1 AS 65001, r2 AS 65002), tests for session Established and prefixes | Done 2026-12-18 (PR #7) | branch `day-05` |
 | 6 | VLANs (switch sw1, hosts h10/h20, r1 router on a stick), tests | Done 2026-12-19 (PR #8) | branch `day-06` |
-| 7 | README diagram, start-to-end guide, docs tests | Done 2026-12-20 (PR open) | branch `day-07` |
-| 8 | Demo PR with a bad change that CI blocks | Next | |
+| 7 | README diagram, start-to-end guide, docs tests | Done 2026-12-20 (PR #9) | branch `day-07` |
+| 8 | Demo PRs with bad changes that CI blocks (#10, #11), course wrap-up | Done 2026-12-21 (PR open) | branch `day-08` |
 
 ## How each day is built (conventions)
 
@@ -32,21 +32,18 @@ This file is the build log. Anyone (or any future session) continuing the course
 - Update `README.md` course map, `CHANGELOG.md`, `docs/glossary.md` and this file.
 - Run the lab and the tests before merging. Router image pinned: `frrouting/frr:v8.4.1` (Docker Hub).
 
-## Day 8 details (next)
+## Course complete
 
-- Goal: a pull request with a realistic bad change, left open as a live demo of the pipeline blocking it.
-- Two kinds of bad change, so the lesson shows both jobs doing their part:
-  1. Caught by `check` in seconds: a typo in the plan (for example h20 plugged into a VLAN 10 port, or r2's
-     `eth1` in `10.0.13.0/24`). Lab job skipped.
-  2. Caught only by `lab`: a change the plan checks can't see, for example removing `no bgp ebgp-requires-policy`
-     from the template ("tightening security"). Plan checks pass; BGP sessions come up, but no routes are swapped,
-     and the BGP and VLAN-from-r2 tests fail with clear messages.
-- Lesson: how to read the red X, find the failing step and the `FAILED` line, fix it on the same branch, and watch it
-  turn green. Keep one demo PR open (red) and link it from the README; fix the other in front of the reader.
-- Branch protection ("require status checks to pass before merging") is a repo setting: the lesson shows Sarik
-  where to turn it on himself (Settings, Branches). Don't change repo settings from Claude's side.
-- Closing: the finished course summary, what to try next (more routers, a firewall, IPv6, Ansible or Nornir),
-  and a README "Course complete" note. Merging: ask Sarik first; both CI jobs green on the Day 8 PR itself.
+All 8 days are built. Ideas for a "Day 9" are at the end of `docs/lessons/day-08.md`.
+
+## Day 8 notes (done)
+
+- Demo 1 (PR #10, branch `demo/add-h11`, base `day-08`): commit 1 gives h11 a VLAN 20 address on a VLAN 10 port,
+  `check` fails, lab skipped; commit 2 fixes it, both green, 49 passed. Not meant to be merged.
+- Demo 2 (PR #11, branch `demo/bgp-policy`, base `day-08`): removes `no bgp ebgp-requires-policy`; `check` passes,
+  `lab` fails (BGP and VLAN-over-BGP tests, with the `bgp_hint()` cause). Left open and red on purpose.
+- Branch protection is the repo owner's setting (lesson step 5). Turn it on after the Day 8 merge: until then,
+  Claude merges each day by pushing the merge commit to `main`, which "Require a pull request" would block.
 
 ## Day 7 notes (done)
 

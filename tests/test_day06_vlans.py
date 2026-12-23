@@ -94,7 +94,7 @@ def test_r2_learns_each_vlan_over_bgp(router, vlan):
     wait_for(lambda: protocol() == "bgp")
     assert protocol() == "bgp", (
         f"r2 should learn VLAN {vlan}'s subnet {prefix} from r1 over BGP, "
-        f"but found: {protocol() or 'no route at all'}"
+        f"but found: {protocol() or 'no route at all'}." + router("r2").bgp_hint()
     )
 
 

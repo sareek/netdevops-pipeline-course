@@ -44,6 +44,23 @@ class Router:
         assert result.returncode == 0, f"{self.name}: '{show_command}' failed: {result.stderr}"
         return json.loads(result.stdout or "{}")
 
+    def bgp_hint(self):
+        """A sentence that explains a common BGP problem on this router, or "" if none is seen.
+
+        Day 8: a test that fails should also say WHY, when it can tell. The most common surprise:
+        the BGP session is up ("Established") but FRR throws every route away, because eBGP
+        neighbors need a route policy and none is set (FRR calls that state "Policy").
+        """
+        peers = self.vtysh_json("show bgp summary json").get("ipv4Unicast", {}).get("peers", {})
+        blocked = [ip for ip, peer in peers.items() if peer.get("peerState") == "Policy"]
+        if not blocked:
+            return ""
+        return (
+            f" Likely cause: {self.name}'s BGP session with {', '.join(blocked)} is up, but FRR discards "
+            "every route because no policy is set (peerState 'Policy'). The template needs "
+            "'no bgp ebgp-requires-policy' or a route-map (see the Day 5 lesson)."
+        )
+
 
 @pytest.fixture
 def router():

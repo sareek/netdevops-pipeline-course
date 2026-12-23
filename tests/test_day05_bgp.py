@@ -71,7 +71,9 @@ def test_bgp_receives_loopback(router, source, target_ip):
         return prefix in table.get("routes", {})
 
     wait_for(received)
-    assert received(), f"{source} has not received {prefix} over BGP after about 60 seconds"
+    assert received(), (
+        f"{source} has not received {prefix} over BGP after about 60 seconds." + router(source).bgp_hint()
+    )
 
 
 @pytest.mark.lab
@@ -87,5 +89,5 @@ def test_bgp_route_wins_over_ospf(router, source, target_ip):
     wait_for(lambda: in_use() == ("bgp", 20))
     assert in_use() == ("bgp", 20), (
         f"{source} should use the eBGP route to {prefix} (distance 20), "
-        f"but uses: {in_use() or 'no route at all'}"
+        f"but uses: {in_use() or 'no route at all'}." + router(source).bgp_hint()
     )

@@ -111,7 +111,16 @@ through a pull request.
 | 5 | BGP between the routers, with tests | [Day 5](docs/lessons/day-05.md) |
 | 6 | A switch, two hosts and VLANs, with tests | [Day 6](docs/lessons/day-06.md) |
 | 7 | A diagram of the lab, a start-to-end guide, and tests that keep the docs correct | [Day 7](docs/lessons/day-07.md) |
-| 8 | Demo: a bad change gets blocked automatically | coming next |
+| 8 | Demo: two bad changes get blocked automatically, and the course wraps up | [Day 8](docs/lessons/day-08.md) |
+
+### Course complete
+
+All 8 days are done. To see the pipeline at work without installing anything, open the two demo pull requests:
+
+- [Demo 1](https://github.com/sareek/netdevops-pipeline-course/pull/10): a typo in the plan, caught in seconds by the plan check, then fixed on the same branch until it turned green.
+- [Demo 2](https://github.com/sareek/netdevops-pipeline-course/pull/11): a change every plan check accepts, caught only by the tests on running routers. It stays red on purpose.
+
+Ideas for what to build next are at the end of the [Day 8 lesson](docs/lessons/day-08.md#the-course-is-complete).
 
 ---
 
